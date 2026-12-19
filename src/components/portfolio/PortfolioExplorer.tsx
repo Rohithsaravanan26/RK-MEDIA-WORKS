@@ -56,6 +56,7 @@ export function PortfolioExplorer({
   const [eventSub, setEventSub] = useState<EventSubFilter>("all");
   const [query, setQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState<ProjectRecord | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   // Sync if URL query param changes via navigation
@@ -178,6 +179,12 @@ export function PortfolioExplorer({
                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-rk-grey sm:text-base">
                   {headerSubtitle}
                 </p>
+                {currentGenre ? (
+                  <p className="mt-1.5 font-mono text-[11px] tracking-[0.06em] text-rk-white/70">
+                    <span className="text-rk-yellow uppercase">Ideal for: </span>
+                    {currentGenre.idealFor}
+                  </p>
+                ) : null}
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -348,34 +355,46 @@ export function PortfolioExplorer({
                   return (
                     <article
                       key={project.id}
+                      onMouseEnter={() => setHoveredCardId(project.id)}
+                      onMouseLeave={() => setHoveredCardId((cur) => (cur === project.id ? null : cur))}
                       className="group flex flex-col overflow-hidden rounded-sm border border-rk-border bg-rk-charcoal transition-all duration-300 hover:border-rk-yellow/75 active:scale-[0.985]"
                     >
+                      {/* Clean Zero-Overlay Thumbnail + Desktop Hover-to-Play MP4 Preview */}
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
+                        aria-label={`Play ${project.title}`}
                         className={`relative block w-full overflow-hidden bg-rk-black text-left ${thumbAspect}`}
                       >
-                        <VideoPoster
-                          src={project.posterUrl}
-                          fallbackSrc={project.fallbackPosterUrl}
-                          alt={project.title}
-                          className="h-full w-full object-cover brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-rk-black/80 via-transparent to-rk-black/20" />
-                        <span className="absolute top-2 left-2 rounded-sm bg-black/75 px-2 py-0.5 font-mono text-[9px] tracking-[0.1em] text-rk-yellow uppercase">
-                          {project.aspectRatio}
-                        </span>
-                        <span className="absolute inset-0 flex items-center justify-center">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-rk-yellow/90 bg-black/65 text-rk-yellow transition-transform group-hover:scale-110 sm:h-12 sm:w-12">
-                            <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" aria-hidden="true" />
-                          </span>
-                        </span>
+                        {hoveredCardId === project.id && project.streamUrl ? (
+                          <video
+                            src={project.streamUrl}
+                            poster={project.posterUrl}
+                            muted
+                            loop
+                            playsInline
+                            autoPlay
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <VideoPoster
+                            src={project.posterUrl}
+                            fallbackSrc={project.fallbackPosterUrl}
+                            alt={project.title}
+                            className="h-full w-full object-cover brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-105"
+                          />
+                        )}
                       </button>
                       <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
                         <div>
-                          <p className="truncate font-mono text-[9px] tracking-[0.1em] text-rk-grey uppercase sm:text-[10px]">
-                            {project.formatLabel}
-                          </p>
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="truncate font-mono text-[9px] tracking-[0.1em] text-rk-grey uppercase sm:text-[10px]">
+                              {project.formatLabel}
+                            </p>
+                            <span className="shrink-0 font-mono text-[9px] text-rk-yellow uppercase">
+                              {project.aspectRatio}
+                            </span>
+                          </div>
                           <h2 className="mt-1 line-clamp-2 font-display text-base leading-tight font-bold text-rk-white group-hover:text-rk-yellow sm:text-xl">
                             {project.title}
                           </h2>
@@ -384,8 +403,9 @@ export function PortfolioExplorer({
                           <button
                             type="button"
                             onClick={() => setSelectedProject(project)}
-                            className="font-mono text-[10px] font-semibold tracking-[0.1em] text-rk-yellow uppercase hover:text-rk-white"
+                            className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold tracking-[0.1em] text-rk-yellow uppercase hover:text-rk-white"
                           >
+                            <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                             Play
                           </button>
                           <Link

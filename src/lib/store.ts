@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createInitialDatabase, type LocalDatabase } from "./seed-data";
+import { GENRE_GUIDE_META } from "./constants";
 import type {
   CategoryRecord,
   DriveSyncState,
@@ -110,12 +111,20 @@ export async function getGenreShowcaseData(): Promise<GenreShowcaseItem[]> {
           : "16:9";
 
     const coverProject = list[0];
+    const meta = GENRE_GUIDE_META[cat.slug] || {
+      intentGroup: "events" as const,
+      idealFor: "Creators, brands & production teams",
+    };
+
     items.push({
       ...cat,
       projectCount: list.length,
       realCoverUrl: coverProject?.posterUrl || cat.coverImage,
       fallbackCoverUrl: coverProject?.fallbackPosterUrl || cat.coverImage,
+      previewStreamUrl: coverProject?.streamUrl || null,
       dominantRatio,
+      intentGroup: meta.intentGroup,
+      idealFor: meta.idealFor,
       isPrimary: PRIMARY_GENRE_ORDER.includes(cat.slug),
     });
   }

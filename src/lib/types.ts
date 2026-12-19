@@ -18,11 +18,16 @@ export interface CategoryRecord {
   isHidden?: boolean;
 }
 
+export type IntentGroup = "weddings" | "brands" | "events";
+
 export interface GenreShowcaseItem extends CategoryRecord {
   projectCount: number;
   realCoverUrl: string;
   fallbackCoverUrl: string;
+  previewStreamUrl: string | null;
   dominantRatio: "9:16" | "16:9" | "mixed";
+  intentGroup: IntentGroup;
+  idealFor: string;
   isPrimary: boolean;
 }
 

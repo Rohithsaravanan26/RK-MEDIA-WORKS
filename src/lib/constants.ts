@@ -194,6 +194,52 @@ export const DRIVE_FOLDER_TO_SLUG = new Map<string, string>(
   INITIAL_CATEGORIES.map((c) => [c.driveFolderName.toLowerCase(), c.slug]),
 );
 
+export const GENRE_GUIDE_META: Record<
+  string,
+  { intentGroup: "weddings" | "brands" | "events"; idealFor: string }
+> = {
+  "event-edits": {
+    intentGroup: "events",
+    idealFor: "Concerts, college fests, launches & crowd aftermovies",
+  },
+  "real-estate-edits": {
+    intentGroup: "brands",
+    idealFor: "Realtors, architects, luxury villas & property tours",
+  },
+  "content-creator-edits": {
+    intentGroup: "brands",
+    idealFor: "Instagram creators, coaches, gyms & promo ads",
+  },
+  "pre-wedding-edits": {
+    intentGroup: "weddings",
+    idealFor: "Couples, save-the-dates & poetic teaser reels",
+  },
+  "motion-graphics-and-ai-edits": {
+    intentGroup: "brands",
+    idealFor: "Kinetic ads, AI storyboards, tech promos & titles",
+  },
+  "wedding-edits": {
+    intentGroup: "weddings",
+    idealFor: "Full wedding highlights, emotional vows & reels",
+  },
+  "wedding-decoration-edit": {
+    intentGroup: "weddings",
+    idealFor: "Décor designers, floral reveals & venue showcases",
+  },
+  "event-decorations-edits": {
+    intentGroup: "events",
+    idealFor: "Stage setups, lighting reveals & event planners",
+  },
+  "documentary-style": {
+    intentGroup: "events",
+    idealFor: "Schools, founders, storytellers & honest narratives",
+  },
+  "catering-edits": {
+    intentGroup: "events",
+    idealFor: "Caterers, chefs, hospitality & food brand reels",
+  },
+};
+
 export function formatCurrency(amount: number, currency: "INR" | "USD"): string {
   if (currency === "INR") {
     return new Intl.NumberFormat("en-IN", {

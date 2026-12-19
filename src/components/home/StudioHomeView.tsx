@@ -42,6 +42,7 @@ import {
 } from "@/components/motion/CinemaReveal";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { PricingCalculator } from "@/components/pricing/PricingCalculator";
+import { GenreDirectorySection } from "@/components/portfolio/GenreDirectorySection";
 import { SmartVideoPlayer } from "@/components/portfolio/SmartVideoPlayer";
 import { VideoLightboxDialog } from "@/components/portfolio/VideoLightboxDialog";
 import { VideoPoster } from "@/components/portfolio/VideoPoster";
@@ -133,9 +134,6 @@ export function StudioHomeView({
     setDefaultProjectType(type);
     setEnquiryOpen(true);
   };
-
-  const primaryGenres = genres.filter((g) => g.isPrimary);
-  const specialtyGenres = genres.filter((g) => !g.isPrimary);
 
   return (
     <div className="relative min-h-screen bg-rk-black text-rk-white">
@@ -415,136 +413,13 @@ export function StudioHomeView({
         </section>
 
         {/* ═══════════════════════════════════════════════════════
-            SECTION 03 — BROWSE BY GENRE (Replaces 63-video wall)
+            SECTION 03 — INTERACTIVE EDITORIAL INDEX & LIVE MONITOR
         ═══════════════════════════════════════════════════════ */}
-        <section
-          id="genres"
-          className="scroll-mt-16 border-t border-rk-border bg-rk-black px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
-        >
-          <div className="mx-auto max-w-[1440px]">
-            <CinemaReveal className="flex flex-col justify-between gap-4 border-b border-rk-border pb-8 md:flex-row md:items-end">
-              <div>
-                <p className="slate-label text-rk-yellow">
-                  02 / Choose Your Genre • {genres.length} Collections
-                </p>
-                <h2 className="mt-2.5 font-display text-[clamp(2.4rem,5.8vw,4.8rem)] leading-[0.9] font-bold text-rk-white">
-                  Jump Straight Into Your Style
-                </h2>
-                <p className="mt-2.5 max-w-xl text-sm text-rk-grey sm:text-base">
-                  Pick a genre below to view only the edits relevant to your project —
-                  clean, focused, and distraction-free.
-                </p>
-              </div>
-              <Link
-                href={`/${region}/work?category=all`}
-                className="group inline-flex shrink-0 items-center gap-2 slate-label text-rk-white/85 transition-colors hover:text-rk-yellow"
-              >
-                Full Archive ({totalWorksCount})
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </CinemaReveal>
-
-            {/* Primary 5 Signature Genre Doors (Asymmetric Editorial Spread) */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
-              {primaryGenres.map((genre, idx) => {
-                const spanClasses = [
-                  "lg:col-span-7",
-                  "lg:col-span-5",
-                  "lg:col-span-4",
-                  "lg:col-span-4",
-                  "lg:col-span-4",
-                ];
-                return (
-                  <CinemaReveal
-                    key={genre.id}
-                    delay={idx * 0.04}
-                    className={spanClasses[idx] || "lg:col-span-4"}
-                  >
-                    <Link
-                      href={`/${region}/work?category=${genre.slug}`}
-                      className="group relative flex h-56 flex-col justify-end overflow-hidden rounded-sm border border-rk-border bg-rk-charcoal p-5 transition-all duration-300 hover:border-rk-yellow active:scale-[0.985] sm:h-68 sm:p-6"
-                    >
-                      <VideoPoster
-                        src={genre.realCoverUrl}
-                        fallbackSrc={genre.fallbackCoverUrl}
-                        alt={`${genre.displayName} edits`}
-                        className="absolute inset-0 h-full w-full object-cover opacity-65 brightness-105 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-80"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-rk-black via-rk-black/48 to-rk-black/15" />
-
-                      {/* Count Badge */}
-                      <span className="absolute top-3.5 right-3.5 rounded-full border border-rk-border-strong bg-rk-black/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-rk-yellow uppercase backdrop-blur-sm">
-                        {genre.projectCount} {genre.projectCount === 1 ? "Edit" : "Edits"}
-                      </span>
-
-                      <div className="relative z-10 flex items-end justify-between gap-4">
-                        <div className="min-w-0">
-                          <p className="font-mono text-[10px] tracking-[0.12em] text-rk-white/75 uppercase">
-                            0{idx + 1} •{" "}
-                            {genre.dominantRatio === "9:16"
-                              ? "Vertical Reels"
-                              : genre.dominantRatio === "16:9"
-                                ? "Widescreen"
-                                : "Mixed Formats"}
-                          </p>
-                          <h3 className="mt-1 font-display text-3xl leading-none font-bold text-rk-white transition-colors group-hover:text-rk-yellow sm:text-4xl">
-                            {genre.displayName}
-                          </h3>
-                          <p className="mt-1.5 line-clamp-2 max-w-sm text-xs leading-relaxed text-rk-white/75">
-                            {genre.shortDescription}
-                          </p>
-                        </div>
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rk-white/30 bg-rk-black/60 text-rk-white transition-all group-hover:border-rk-yellow group-hover:bg-rk-yellow group-hover:text-rk-black">
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                      </div>
-                    </Link>
-                  </CinemaReveal>
-                );
-              })}
-            </div>
-
-            {/* Specialty 5 Genre Doors (Clean 2-Col Mobile / 5-Col Desktop Tiles) */}
-            {specialtyGenres.length > 0 ? (
-              <div className="mt-6">
-                <p className="slate-label mb-3 text-rk-grey">
-                  More Specialized Genres
-                </p>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                  {specialtyGenres.map((genre, i) => (
-                    <Link
-                      key={genre.id}
-                      href={`/${region}/work?category=${genre.slug}`}
-                      className="group relative flex h-40 flex-col justify-end overflow-hidden rounded-sm border border-rk-border bg-rk-charcoal p-4 transition-all hover:border-rk-yellow active:scale-[0.985] sm:h-44"
-                    >
-                      <VideoPoster
-                        src={genre.realCoverUrl}
-                        fallbackSrc={genre.fallbackCoverUrl}
-                        alt={`${genre.displayName} edits`}
-                        className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-75"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-rk-black via-rk-black/50 to-transparent" />
-                      <div className="relative z-10">
-                        <p className="font-mono text-[10px] tracking-[0.1em] text-rk-yellow uppercase">
-                          {genre.projectCount} {genre.projectCount === 1 ? "Cut" : "Cuts"}
-                        </p>
-                        <h3 className="mt-0.5 font-display text-xl leading-tight font-bold text-rk-white group-hover:text-rk-yellow">
-                          {genre.displayName}
-                        </h3>
-                      </div>
-                      <span
-                        aria-hidden="true"
-                        className="sr-only"
-                      >
-                        Explore genre {i + 6}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </section>
+        <GenreDirectorySection
+          region={region}
+          genres={genres}
+          totalWorksCount={totalWorksCount}
+        />
 
         {/* ═══════════════════════════════════════════════════════
             SECTION 04 — COMPETITIVE STRATEGIC PRICING + CALCULATOR
