@@ -15,7 +15,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CREATIVE_PILLARS,
   INSTAGRAM_URL,
@@ -92,7 +92,26 @@ export function StudioHomeView({
 
   // Interactive Homepage Screening Theater (Best of Works)
   const [theaterIdx, setTheaterIdx] = useState(0);
+  const theaterPlayerRef = useRef<HTMLDivElement>(null);
   const activeTheaterWork = bestOfWorks[theaterIdx] || bestOfWorks[0] || allProjects[0];
+
+  // Preload all 5 featured thumbnails so switching cuts is instantaneous (0ms flash)
+  useEffect(() => {
+    for (const item of bestOfWorks) {
+      if (!item.posterUrl) continue;
+      const img = new window.Image();
+      img.referrerPolicy = "no-referrer";
+      img.src = item.posterUrl;
+    }
+  }, [bestOfWorks]);
+
+  const selectFeaturedCut = (idx: number, shouldScrollMobile = false) => {
+    const safeIdx = (idx + bestOfWorks.length) % bestOfWorks.length;
+    setTheaterIdx(safeIdx);
+    if (shouldScrollMobile && typeof window !== "undefined" && window.innerWidth < 1024) {
+      theaterPlayerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   // Interactive All-Works Showcase Explorer
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -298,7 +317,10 @@ export function StudioHomeView({
             {activeTheaterWork ? (
               <div className="grid gap-8 lg:grid-cols-12 lg:gap-7">
                 {/* Clean Edge-to-Edge Screening Player on Mobile */}
-                <div className="min-w-0 lg:col-span-8">
+                <div
+                  ref={theaterPlayerRef}
+                  className="min-w-0 scroll-mt-16 lg:col-span-8"
+                >
                   <div className="overflow-hidden border-y border-rk-border-strong bg-black sm:rounded-sm sm:border sm:shadow-2xl">
                     {/* Slim 1-Line Header (38px) */}
                     <div className="flex h-10 items-center justify-between gap-3 border-b border-rk-border/70 bg-rk-black px-4 sm:px-5">
@@ -313,7 +335,34 @@ export function StudioHomeView({
                       </span>
                     </div>
 
-                    <SmartVideoPlayer project={activeTheaterWork} />
+                    <SmartVideoPlayer
+                      project={activeTheaterWork}
+                      onSwipePrev={() => selectFeaturedCut(theaterIdx - 1)}
+                      onSwipeNext={() => selectFeaturedCut(theaterIdx + 1)}
+                    />
+
+                    {/* Subtle Swipe / Progress Dot Indicator */}
+                    <div className="flex items-center justify-center gap-2 border-t border-rk-border/50 bg-rk-black py-2.5">
+                      {bestOfWorks.map((item, idx) => {
+                        const isDotActive = idx === theaterIdx;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => selectFeaturedCut(idx)}
+                            aria-label={`Select cut ${idx + 1}: ${item.title}`}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                              isDotActive
+                                ? "w-6 bg-rk-yellow"
+                                : "w-1.5 bg-rk-border-strong hover:bg-rk-grey"
+                            }`}
+                          />
+                        );
+                      })}
+                      <span className="ml-2 font-mono text-[9px] tracking-[0.1em] text-rk-muted uppercase sm:hidden">
+                        Swipe
+                      </span>
+                    </div>
 
                     {/* Clean 1-Row Footer: Title + Compact WhatsApp CTA */}
                     <div className="flex items-center justify-between gap-3 border-t border-rk-border/70 bg-rk-black px-4 py-3.5 sm:px-5 sm:py-4">
@@ -326,7 +375,7 @@ export function StudioHomeView({
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#25D366] px-3.5 py-2.5 font-mono text-[10px] font-bold tracking-[0.06em] text-[#071c0e] uppercase sm:px-5 sm:py-3 sm:text-[11px]"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#25D366] px-3.5 py-2.5 font-mono text-[10px] font-bold tracking-[0.06em] text-[#071c0e] uppercase transition-transform active:scale-[0.97] sm:px-5 sm:py-3 sm:text-[11px]"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span className="hidden sm:inline">Book This Style</span>
@@ -348,8 +397,8 @@ export function StudioHomeView({
                         <button
                           key={item.id}
                           type="button"
-                          onClick={() => setTheaterIdx(idx)}
-                          className={`group relative flex min-h-[76px] w-full items-center gap-3.5 py-3 pr-2 pl-3.5 text-left transition-colors ${
+                          onClick={() => selectFeaturedCut(idx, true)}
+                          className={`group relative flex min-h-[76px] w-full items-center gap-3.5 py-3 pr-2 pl-3.5 text-left transition-all active:scale-[0.985] ${
                             isPlaying
                               ? "bg-rk-black/70"
                               : "hover:bg-rk-black/35"
@@ -435,12 +484,13 @@ export function StudioHomeView({
               </div>
             </div>
 
-            {/* Category Filter Tabs — smooth edge-to-edge swipe on mobile */}
-            <div
-              role="tablist"
-              aria-label="Filter all portfolio works by category"
-              className="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-3 sm:mx-0 sm:px-0"
-            >
+            {/* Sticky Category Filter Tabs — smooth edge-to-edge swipe while roaming all 63 works */}
+            <div className="sticky top-16 z-20 -mx-5 mt-5 border-b border-rk-border/60 bg-rk-black/92 px-5 py-3 backdrop-blur-md sm:top-[72px] sm:mx-0 sm:px-0">
+              <div
+                role="tablist"
+                aria-label="Filter all portfolio works by category"
+                className="no-scrollbar flex gap-2 overflow-x-auto"
+              >
               {[
                 { slug: "all", label: `All Works (${allProjects.length})` },
                 { slug: "best", label: `Best of Works (${bestOfWorks.length})` },
@@ -478,6 +528,7 @@ export function StudioHomeView({
                   </button>
                 );
               })}
+              </div>
             </div>
 
             {/* Real Playable Video Thumbnail Grid */}

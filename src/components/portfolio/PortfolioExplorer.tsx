@@ -93,12 +93,13 @@ export function PortfolioExplorer({
             </div>
           </div>
 
-          {/* Filter Pills — edge-to-edge swipe on mobile */}
-          <div
-            role="tablist"
-            aria-label="Filter portfolio by category"
-            className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-3 sm:mx-0 sm:px-0"
-          >
+          {/* Sticky Filter Pills — smooth edge-to-edge swipe on mobile */}
+          <div className="sticky top-16 z-20 -mx-5 mt-6 border-b border-rk-border/60 bg-rk-black/92 px-5 py-3 backdrop-blur-md sm:top-[72px] sm:mx-0 sm:px-0">
+            <div
+              role="tablist"
+              aria-label="Filter portfolio by category"
+              className="no-scrollbar flex gap-2 overflow-x-auto"
+            >
             {[
               { slug: "all", label: `All (${projects.length})` },
               {
@@ -136,6 +137,7 @@ export function PortfolioExplorer({
                 </button>
               );
             })}
+            </div>
           </div>
 
           {/* Grid */}

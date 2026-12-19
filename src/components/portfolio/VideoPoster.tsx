@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface VideoPosterProps {
   src: string;
@@ -12,7 +12,7 @@ interface VideoPosterProps {
 
 /**
  * Renders real Google Drive video thumbnails directly with automatic fallback
- * to local cinematic film stills if a CDN thumbnail fails.
+ * to local cinematic film stills. Always stays in sync when `src` changes.
  */
 export function VideoPoster({
   src,
@@ -22,6 +22,10 @@ export function VideoPoster({
   loading = "lazy",
 }: VideoPosterProps) {
   const [currentSrc, setCurrentSrc] = useState(src);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+  }, [src]);
 
   return (
     <img
