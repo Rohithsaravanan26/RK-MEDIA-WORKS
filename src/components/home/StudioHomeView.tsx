@@ -10,11 +10,9 @@ import {
   Film,
   Instagram,
   MessageCircle,
-  Monitor,
   Pause,
   Play,
   Search,
-  Smartphone,
   Sparkles,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -44,6 +42,7 @@ import {
 } from "@/components/motion/CinemaReveal";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { PricingCalculator } from "@/components/pricing/PricingCalculator";
+import { SmartVideoPlayer } from "@/components/portfolio/SmartVideoPlayer";
 import { VideoLightboxDialog } from "@/components/portfolio/VideoLightboxDialog";
 import { VideoPoster } from "@/components/portfolio/VideoPoster";
 
@@ -93,13 +92,6 @@ export function StudioHomeView({
   // Interactive Homepage Screening Theater (Best of Works)
   const [theaterIdx, setTheaterIdx] = useState(0);
   const activeTheaterWork = bestOfWorks[theaterIdx] || bestOfWorks[0] || allProjects[0];
-  const [theaterMode, setTheaterMode] = useState<"wide" | "reel">("wide");
-
-  useEffect(() => {
-    if (activeTheaterWork) {
-      setTheaterMode(activeTheaterWork.aspectRatio === "9:16" ? "reel" : "wide");
-    }
-  }, [activeTheaterWork]);
 
   // Interactive All-Works Showcase Explorer
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -305,73 +297,26 @@ export function StudioHomeView({
 
             {activeTheaterWork ? (
               <div className="grid gap-6 lg:grid-cols-12">
-                {/* Embedded Live Google Drive Video Player — Mobile Calibrated */}
+                {/* Clean Auto-Calibrated Screening Player — No Drive Overlay Pills */}
                 <div className="min-w-0 lg:col-span-8">
-                  <div className="overflow-hidden border border-rk-border-strong bg-black shadow-2xl">
-                    {/* Calibrated Orientation Bar */}
-                    <div className="flex items-center justify-between gap-2 border-b border-rk-border bg-rk-black px-3.5 py-2.5 sm:px-5">
-                      <span className="truncate font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase">
-                        <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-rk-red align-middle" />
-                        Now Playing • {activeTheaterWork.formatLabel}
+                  <div className="overflow-hidden rounded-sm border border-rk-border-strong bg-black shadow-2xl">
+                    <div className="flex items-center justify-between gap-2 border-b border-rk-border bg-rk-black px-4 py-3 sm:px-5">
+                      <span className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase sm:text-[11px]">
+                        <span className="h-2 w-2 shrink-0 rec-dot rec-dot-pulse" aria-hidden="true" />
+                        <span className="truncate">
+                          Now Playing • {activeTheaterWork.formatLabel}
+                        </span>
                       </span>
-                      <div
-                        className="inline-flex shrink-0 border border-rk-border bg-rk-charcoal p-0.5"
-                        role="group"
-                        aria-label="Screening room player mode"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setTheaterMode("wide")}
-                          aria-pressed={theaterMode === "wide"}
-                          aria-label="16:9 widescreen player"
-                          className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[9px] uppercase transition-colors ${
-                            theaterMode === "wide"
-                              ? "bg-rk-yellow font-semibold text-rk-black"
-                              : "text-rk-grey hover:text-rk-white"
-                          }`}
-                        >
-                          <Monitor className="h-3 w-3" aria-hidden="true" />
-                          <span className="hidden sm:inline">16:9</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setTheaterMode("reel")}
-                          aria-pressed={theaterMode === "reel"}
-                          aria-label="9:16 vertical reel player"
-                          className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[9px] uppercase transition-colors ${
-                            theaterMode === "reel"
-                              ? "bg-rk-yellow font-semibold text-rk-black"
-                              : "text-rk-grey hover:text-rk-white"
-                          }`}
-                        >
-                          <Smartphone className="h-3 w-3" aria-hidden="true" />
-                          <span className="hidden sm:inline">9:16</span>
-                        </button>
-                      </div>
+                      <span className="shrink-0 font-mono text-[10px] text-rk-grey uppercase">
+                        0{theaterIdx + 1} / 0{bestOfWorks.length}
+                      </span>
                     </div>
 
-                    <div className="flex items-center justify-center bg-black">
-                      <div
-                        className={
-                          theaterMode === "reel"
-                            ? "relative mx-auto aspect-[9/16] h-[60dvh] max-h-[620px] w-full max-w-[360px]"
-                            : "relative aspect-video w-full"
-                        }
-                      >
-                        <iframe
-                          key={activeTheaterWork.driveFileId || activeTheaterWork.id}
-                          src={`https://drive.google.com/file/d/${activeTheaterWork.driveFileId}/preview`}
-                          title={activeTheaterWork.title}
-                          allow="autoplay; fullscreen; picture-in-picture"
-                          allowFullScreen
-                          className="h-full w-full border-0"
-                        />
-                      </div>
-                    </div>
+                    <SmartVideoPlayer project={activeTheaterWork} />
 
                     <div className="flex flex-col justify-between gap-3 border-t border-rk-border bg-rk-black p-4 sm:flex-row sm:items-center sm:p-5">
                       <div className="min-w-0">
-                        <h3 className="truncate font-display text-2xl font-bold text-rk-white sm:text-3xl">
+                        <h3 className="font-display text-2xl leading-tight font-bold text-rk-white sm:text-3xl">
                           {activeTheaterWork.title}
                         </h3>
                       </div>
@@ -381,7 +326,7 @@ export function StudioHomeView({
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#25D366] px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#071c0e] uppercase sm:w-auto"
+                        className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#071c0e] uppercase sm:w-auto"
                       >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
                         Book This Style
@@ -390,26 +335,27 @@ export function StudioHomeView({
                   </div>
                 </div>
 
-                {/* Interactive Playlist Selector — Horizontal snap scroll on mobile */}
+                {/* Playlist Selector — Spacious vertical cards on mobile & desktop */}
                 <div className="min-w-0 lg:col-span-4">
-                  <p className="slate-label pb-2.5 text-rk-grey">
+                  <p className="slate-label pb-3 text-rk-grey">
                     Select A Featured Cut ({bestOfWorks.length})
                   </p>
-                  <div className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 snap-x snap-mandatory sm:mx-0 sm:px-0 lg:flex-col lg:overflow-x-visible lg:pb-0">
+                  <div className="flex flex-col gap-3">
                     {bestOfWorks.map((item, idx) => {
                       const isPlaying = item.id === activeTheaterWork.id;
+                      const isPortraitItem = item.aspectRatio === "9:16" || item.aspectRatio === "4:5";
                       return (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setTheaterIdx(idx)}
-                          className={`group flex w-[250px] shrink-0 snap-start items-center gap-3 border p-2.5 text-left transition-all sm:w-[280px] lg:w-full ${
+                          className={`group flex w-full items-center gap-3.5 rounded-sm border p-3 text-left transition-all ${
                             isPlaying
-                              ? "border-rk-yellow bg-rk-black"
-                              : "border-rk-border bg-rk-black/45 hover:border-rk-border-strong hover:bg-rk-black/80"
+                              ? "border-rk-yellow bg-rk-black shadow-[0_0_24px_rgba(255,208,0,0.08)]"
+                              : "border-rk-border bg-rk-black/50 hover:border-rk-border-strong hover:bg-rk-black/80"
                           }`}
                         >
-                          <div className="relative h-14 w-24 shrink-0 overflow-hidden bg-rk-charcoal sm:h-16 sm:w-28">
+                          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[2px] bg-rk-charcoal">
                             <VideoPoster
                               src={item.posterUrl}
                               fallbackSrc={item.fallbackPosterUrl}
@@ -417,20 +363,25 @@ export function StudioHomeView({
                               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                             {isPlaying ? (
-                              <span className="absolute inset-0 flex items-center justify-center bg-rk-black/45">
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/45">
                                 <span className="h-2.5 w-2.5 rec-dot rec-dot-pulse" />
                               </span>
                             ) : null}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p
-                              className={`truncate font-mono text-[10px] tracking-[0.12em] uppercase ${
-                                isPlaying ? "text-rk-yellow" : "text-rk-grey"
-                              }`}
-                            >
-                              0{idx + 1} • {item.formatLabel}
-                            </p>
-                            <p className="mt-0.5 truncate font-display text-base font-bold text-rk-white group-hover:text-rk-yellow sm:text-lg">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={`font-mono text-[10px] tracking-[0.12em] uppercase ${
+                                  isPlaying ? "text-rk-yellow" : "text-rk-grey"
+                                }`}
+                              >
+                                0{idx + 1} • {isPortraitItem ? "9:16" : "16:9"}
+                              </span>
+                              <span className="text-[10px] font-mono text-rk-muted uppercase">
+                                {item.formatLabel}
+                              </span>
+                            </div>
+                            <p className="mt-1 font-display text-lg leading-snug font-bold text-rk-white group-hover:text-rk-yellow">
                               {item.title}
                             </p>
                           </div>
@@ -871,28 +822,30 @@ export function StudioHomeView({
 
       <SiteFooter region={region} categories={categories} settings={settings} />
 
-      {/* Subtle Floating Quick-Connect Bar (safe-area aware) */}
-      <div className="fixed right-3 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 sm:right-6 sm:bottom-6">
-        <a
-          href={settings.instagram || INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Follow RK Media Works on Instagram"
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-rk-border-strong bg-rk-black/90 text-rk-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-rk-yellow hover:text-rk-yellow"
-        >
-          <Instagram className="h-5 w-5" aria-hidden="true" />
-        </a>
-        <a
-          href={WHATSAPP_BASE_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat with RK Media Works on WhatsApp"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-4 font-mono text-[11px] font-bold text-[#071c0e] uppercase shadow-xl transition-transform hover:scale-105"
-        >
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          <span className="hidden sm:inline">WhatsApp</span>
-        </a>
-      </div>
+      {/* Subtle Floating Quick-Connect Bar (hidden when modal/player open) */}
+      {!selectedProject && !enquiryOpen ? (
+        <div className="fixed right-3 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 sm:right-6 sm:bottom-6">
+          <a
+            href={settings.instagram || INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Follow RK Media Works on Instagram"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-rk-border-strong bg-rk-black/90 text-rk-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-rk-yellow hover:text-rk-yellow sm:h-12 sm:w-12"
+          >
+            <Instagram className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a
+            href={WHATSAPP_BASE_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat with RK Media Works on WhatsApp"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-3.5 font-mono text-[11px] font-bold text-[#071c0e] uppercase shadow-xl transition-transform hover:scale-105 sm:h-12 sm:px-4"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </a>
+        </div>
+      ) : null}
 
       <VideoLightboxDialog
         project={selectedProject}
