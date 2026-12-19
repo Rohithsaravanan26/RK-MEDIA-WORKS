@@ -10,6 +10,7 @@ import type {
   RegionCode,
   StudioSettings,
 } from "@/lib/types";
+import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
@@ -146,6 +147,11 @@ export function ProjectDetailClient({
       </main>
 
       <SiteFooter region={region} categories={categories} settings={settings} />
+      <MobileBottomBar
+        region={region}
+        instagramUrl={settings.instagram}
+        hidden={enquiryOpen}
+      />
       <EnquiryModal
         open={enquiryOpen}
         region={region}

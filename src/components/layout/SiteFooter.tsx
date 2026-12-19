@@ -14,7 +14,7 @@ export function SiteFooter({ region, categories, settings }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-rk-border bg-rk-black px-4 pt-14 pb-24 sm:px-8 sm:pt-16 sm:pb-12 lg:px-12">
+    <footer className="border-t border-rk-border bg-rk-black px-5 pt-14 pb-24 sm:px-8 sm:pt-16 md:pb-12 lg:px-12">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-12 pb-14 md:grid-cols-12">
           {/* Brand Column */}

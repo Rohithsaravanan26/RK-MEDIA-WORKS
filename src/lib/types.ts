@@ -35,6 +35,12 @@ export interface ProjectRecord {
   fallbackPosterUrl?: string;
   videoUrl?: string | null;
   previewVideoUrl?: string | null;
+  /** Optional direct faststart H.264 MP4 URL (Cloudinary / R2 / CDN) for native zero-overlay playback */
+  streamUrl?: string | null;
+  /** Optional YouTube / YouTube Shorts ID for native mobile-calibrated embed */
+  youtubeId?: string | null;
+  /** Optional Cloudinary public ID for adaptive optimization */
+  cloudinaryPublicId?: string | null;
   description: string;
   tags: string[];
   sortOrder: number;

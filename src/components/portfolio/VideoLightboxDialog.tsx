@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   MessageCircle,
   X,
 } from "lucide-react";
@@ -22,10 +23,8 @@ interface VideoLightboxDialogProps {
 }
 
 /**
- * Mobile-calibrated native <dialog> lightbox powered by SmartVideoPlayer:
- * - Automatically adapts container to TRUE portrait (9:16) or landscape (16:9).
- * - Clean native video controls (no bloated Drive overlay pills).
- * - Comfortable mobile margins and safe viewport height (dvh).
+ * Full-viewport cinema sheet on mobile (`100dvw × 100dvh`, zero wasted outer borders)
+ * and proportioned theater modal on desktop (`sm+`).
  */
 export function VideoLightboxDialog({
   project,
@@ -125,17 +124,23 @@ export function VideoLightboxDialog({
       aria-labelledby="lightbox-project-title"
       className={
         isPortrait
-          ? "w-[calc(100vw-20px)] max-w-[460px] text-rk-white"
-          : "w-[calc(100vw-20px)] sm:w-[min(94vw,1080px)] text-rk-white"
+          ? "cinema-sheet w-full max-w-full bg-black text-rk-white sm:w-[min(92vw,460px)] sm:bg-transparent"
+          : "cinema-sheet w-full max-w-full bg-black text-rk-white sm:w-[min(94vw,1080px)] sm:bg-transparent"
       }
     >
       {project ? (
-        <div className="flex max-h-[92dvh] flex-col overflow-hidden rounded-sm border border-rk-border-strong bg-rk-charcoal shadow-2xl">
-          {/* Top Bar */}
-          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-rk-border px-4 py-3 sm:px-5">
+        <div
+          className="flex h-[100dvh] w-full flex-col bg-black sm:h-auto sm:max-h-[92dvh] sm:overflow-hidden sm:rounded-sm sm:border sm:border-rk-border-strong sm:bg-rk-charcoal sm:shadow-2xl"
+          style={{
+            paddingTop: "env(safe-area-inset-top)",
+            paddingBottom: "env(safe-area-inset-bottom)",
+          }}
+        >
+          {/* Slim Top Header (48px) */}
+          <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-rk-border/70 px-4">
             <div className="flex min-w-0 items-center gap-2">
               <span className="h-2 w-2 shrink-0 rec-dot rec-dot-pulse" aria-hidden="true" />
-              <span className="truncate font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase sm:text-[11px]">
+              <span className="truncate font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase">
                 {project.driveFolderName}
               </span>
               {currentIndex >= 0 && playlist.length > 1 ? (
@@ -153,7 +158,7 @@ export function VideoLightboxDialog({
                     disabled={!hasPrev}
                     onClick={goPrev}
                     aria-label="Previous video"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-rk-border text-rk-white transition-colors hover:border-rk-yellow hover:text-rk-yellow disabled:opacity-30"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-rk-border text-rk-white disabled:opacity-30"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -162,7 +167,7 @@ export function VideoLightboxDialog({
                     disabled={!hasNext}
                     onClick={goNext}
                     aria-label="Next video"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-rk-border text-rk-white transition-colors hover:border-rk-yellow hover:text-rk-yellow disabled:opacity-30"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-rk-border text-rk-white disabled:opacity-30"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -172,27 +177,29 @@ export function VideoLightboxDialog({
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close video player"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-rk-border text-rk-white transition-colors hover:border-rk-yellow hover:text-rk-yellow"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-rk-border text-rk-white hover:border-rk-yellow hover:text-rk-yellow"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* Clean Auto-Calibrated Player */}
-          <SmartVideoPlayer project={project} autoPlayOnMount inModal />
+          {/* 100% Unobstructed Video Canvas */}
+          <div className="flex flex-1 items-center justify-center overflow-hidden bg-black">
+            <SmartVideoPlayer project={project} inModal autoPlayOnMount />
+          </div>
 
-          {/* Spacious Mobile-Friendly Footer */}
-          <div className="flex shrink-0 flex-col gap-3 border-t border-rk-border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          {/* Slim Pinned Bottom Action Bar */}
+          <div className="flex shrink-0 flex-col gap-2.5 border-t border-rk-border/70 bg-rk-black px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:bg-rk-charcoal sm:py-4">
             <div className="min-w-0">
               <h1
                 id="lightbox-project-title"
-                className="font-display text-xl leading-tight font-bold text-rk-white sm:text-2xl"
+                className="truncate font-display text-xl font-bold text-rk-white sm:text-2xl"
               >
                 {project.title}
               </h1>
-              <p className="mt-0.5 text-[11px] text-rk-grey">
-                {project.formatLabel} • Tap Full HD for native Drive view
+              <p className="font-mono text-[10px] tracking-[0.1em] text-rk-grey uppercase">
+                {project.formatLabel} • {project.aspectRatio}
               </p>
             </div>
 
@@ -201,14 +208,25 @@ export function VideoLightboxDialog({
                 href={buildWhatsAppLink(waMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#25D366] px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#071c0e] uppercase sm:flex-none"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[#25D366] px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#071c0e] uppercase sm:flex-none"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Order Similar
               </a>
+              {project.driveFileId ? (
+                <a
+                  href={`https://drive.google.com/file/d/${project.driveFileId}/view`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open Full HD in Google Drive"
+                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-sm border border-rk-border-strong text-rk-white/85 hover:border-rk-yellow hover:text-rk-yellow"
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
               <Link
                 href={`/${region}/work/${project.slug}`}
-                className="inline-flex items-center justify-center gap-1 rounded-sm bg-rk-yellow px-3.5 py-2.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-rk-black uppercase hover:bg-rk-white"
+                className="inline-flex shrink-0 items-center justify-center gap-1 rounded-sm bg-rk-yellow px-3 py-2.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-rk-black uppercase"
               >
                 Page
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

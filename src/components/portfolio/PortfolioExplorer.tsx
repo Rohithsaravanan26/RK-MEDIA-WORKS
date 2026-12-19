@@ -10,6 +10,7 @@ import type {
   RegionCode,
   StudioSettings,
 } from "@/lib/types";
+import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CINEMA_EASE } from "@/components/motion/CinemaReveal";
@@ -198,6 +199,11 @@ export function PortfolioExplorer({
       </main>
 
       <SiteFooter region={region} categories={categories} settings={settings} />
+      <MobileBottomBar
+        region={region}
+        instagramUrl={settings.instagram}
+        hidden={Boolean(selectedProject) || enquiryOpen}
+      />
 
       <VideoLightboxDialog
         project={selectedProject}

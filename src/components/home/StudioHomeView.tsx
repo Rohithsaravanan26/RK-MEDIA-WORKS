@@ -31,6 +31,7 @@ import type {
   RegionCode,
   StudioSettings,
 } from "@/lib/types";
+import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BrandIntro } from "@/components/motion/BrandIntro";
@@ -276,112 +277,113 @@ export function StudioHomeView({
         ═══════════════════════════════════════════════════════ */}
         <section
           id="theater"
-          className="border-t border-rk-border bg-rk-charcoal px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
+          className="border-t border-rk-border bg-rk-charcoal py-14 sm:px-8 sm:py-22 lg:px-12"
         >
           <div className="mx-auto max-w-[1440px]">
-            <CinemaReveal className="flex flex-col justify-between gap-4 pb-8 md:flex-row md:items-end">
+            <CinemaReveal className="flex flex-col justify-between gap-3 px-5 pb-7 sm:px-0 sm:pb-9 md:flex-row md:items-end">
               <div>
                 <p className="flex items-center gap-2 slate-label text-rk-yellow">
                   <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                  01 / Interactive Screening Room • BEST OF WORKS
+                  01 / Screening Room • BEST OF WORKS
                 </p>
-                <h2 className="mt-2.5 font-display text-[clamp(2.4rem,5.5vw,4.6rem)] font-bold text-rk-white">
+                <h2 className="mt-2 font-display text-[clamp(2.2rem,5.5vw,4.5rem)] leading-[0.9] font-bold text-rk-white">
                   Press Play &amp; Feel The Cut
                 </h2>
               </div>
-              <p className="max-w-sm text-xs text-rk-grey sm:text-sm">
-                Switch between our 5 signature cuts on the right to play them live
-                without leaving the page.
+              <p className="max-w-sm text-xs leading-relaxed text-rk-grey sm:text-sm">
+                Pick any featured cut to preview cleanly in its true 9:16 or 16:9 ratio.
               </p>
             </CinemaReveal>
 
             {activeTheaterWork ? (
-              <div className="grid gap-6 lg:grid-cols-12">
-                {/* Clean Auto-Calibrated Screening Player — No Drive Overlay Pills */}
+              <div className="grid gap-8 lg:grid-cols-12 lg:gap-7">
+                {/* Clean Edge-to-Edge Screening Player on Mobile */}
                 <div className="min-w-0 lg:col-span-8">
-                  <div className="overflow-hidden rounded-sm border border-rk-border-strong bg-black shadow-2xl">
-                    <div className="flex items-center justify-between gap-2 border-b border-rk-border bg-rk-black px-4 py-3 sm:px-5">
-                      <span className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase sm:text-[11px]">
-                        <span className="h-2 w-2 shrink-0 rec-dot rec-dot-pulse" aria-hidden="true" />
+                  <div className="overflow-hidden border-y border-rk-border-strong bg-black sm:rounded-sm sm:border sm:shadow-2xl">
+                    {/* Slim 1-Line Header (38px) */}
+                    <div className="flex h-10 items-center justify-between gap-3 border-b border-rk-border/70 bg-rk-black px-4 sm:px-5">
+                      <span className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase">
+                        <span className="h-1.5 w-1.5 shrink-0 rec-dot rec-dot-pulse" aria-hidden="true" />
                         <span className="truncate">
-                          Now Playing • {activeTheaterWork.formatLabel}
+                          {activeTheaterWork.formatLabel}
                         </span>
                       </span>
                       <span className="shrink-0 font-mono text-[10px] text-rk-grey uppercase">
-                        0{theaterIdx + 1} / 0{bestOfWorks.length}
+                        {activeTheaterWork.aspectRatio} • 0{theaterIdx + 1}/0{bestOfWorks.length}
                       </span>
                     </div>
 
                     <SmartVideoPlayer project={activeTheaterWork} />
 
-                    <div className="flex flex-col justify-between gap-3 border-t border-rk-border bg-rk-black p-4 sm:flex-row sm:items-center sm:p-5">
-                      <div className="min-w-0">
-                        <h3 className="font-display text-2xl leading-tight font-bold text-rk-white sm:text-3xl">
-                          {activeTheaterWork.title}
-                        </h3>
-                      </div>
+                    {/* Clean 1-Row Footer: Title + Compact WhatsApp CTA */}
+                    <div className="flex items-center justify-between gap-3 border-t border-rk-border/70 bg-rk-black px-4 py-3.5 sm:px-5 sm:py-4">
+                      <h3 className="min-w-0 font-display text-xl leading-tight font-bold text-rk-white sm:text-3xl">
+                        {activeTheaterWork.title}
+                      </h3>
                       <a
                         href={buildWhatsAppLink(
                           `Hi RK Media Works! I watched "${activeTheaterWork.title}" in your screening room and want a similar edit.`,
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#071c0e] uppercase sm:w-auto"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#25D366] px-3.5 py-2.5 font-mono text-[10px] font-bold tracking-[0.06em] text-[#071c0e] uppercase sm:px-5 sm:py-3 sm:text-[11px]"
                       >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        Book This Style
+                        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span className="hidden sm:inline">Book This Style</span>
+                        <span className="sm:hidden">Book</span>
                       </a>
                     </div>
                   </div>
                 </div>
 
-                {/* Playlist Selector — Spacious vertical cards on mobile & desktop */}
-                <div className="min-w-0 lg:col-span-4">
-                  <p className="slate-label pb-3 text-rk-grey">
-                    Select A Featured Cut ({bestOfWorks.length})
+                {/* Breathable Editorial Playlist Rows (Zero Nested Borders, Zero Truncation) */}
+                <div className="min-w-0 px-5 sm:px-0 lg:col-span-4">
+                  <p className="slate-label border-b border-rk-border pb-3 text-rk-grey">
+                    Featured Cuts ({bestOfWorks.length})
                   </p>
-                  <div className="flex flex-col gap-3">
+                  <div className="divide-y divide-rk-border border-b border-rk-border">
                     {bestOfWorks.map((item, idx) => {
                       const isPlaying = item.id === activeTheaterWork.id;
-                      const isPortraitItem = item.aspectRatio === "9:16" || item.aspectRatio === "4:5";
                       return (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setTheaterIdx(idx)}
-                          className={`group flex w-full items-center gap-3.5 rounded-sm border p-3 text-left transition-all ${
+                          className={`group relative flex min-h-[76px] w-full items-center gap-3.5 py-3 pr-2 pl-3.5 text-left transition-colors ${
                             isPlaying
-                              ? "border-rk-yellow bg-rk-black shadow-[0_0_24px_rgba(255,208,0,0.08)]"
-                              : "border-rk-border bg-rk-black/50 hover:border-rk-border-strong hover:bg-rk-black/80"
+                              ? "bg-rk-black/70"
+                              : "hover:bg-rk-black/35"
                           }`}
                         >
-                          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[2px] bg-rk-charcoal">
+                          {/* Crisp 3px Signature Yellow Active Bar */}
+                          <span
+                            aria-hidden="true"
+                            className={`absolute top-2 bottom-2 left-0 w-[3px] rounded-full transition-colors ${
+                              isPlaying ? "bg-rk-yellow" : "bg-transparent"
+                            }`}
+                          />
+                          <div className="relative h-14 w-22 shrink-0 overflow-hidden rounded-[2px] bg-rk-black sm:h-15 sm:w-24">
                             <VideoPoster
                               src={item.posterUrl}
                               fallbackSrc={item.fallbackPosterUrl}
                               alt={item.title}
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              className="h-full w-full object-cover brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-105"
                             />
                             {isPlaying ? (
-                              <span className="absolute inset-0 flex items-center justify-center bg-black/45">
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/40">
                                 <span className="h-2.5 w-2.5 rec-dot rec-dot-pulse" />
                               </span>
                             ) : null}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={`font-mono text-[10px] tracking-[0.12em] uppercase ${
-                                  isPlaying ? "text-rk-yellow" : "text-rk-grey"
-                                }`}
-                              >
-                                0{idx + 1} • {isPortraitItem ? "9:16" : "16:9"}
-                              </span>
-                              <span className="text-[10px] font-mono text-rk-muted uppercase">
-                                {item.formatLabel}
-                              </span>
-                            </div>
-                            <p className="mt-1 font-display text-lg leading-snug font-bold text-rk-white group-hover:text-rk-yellow">
+                            <p
+                              className={`font-mono text-[10px] tracking-[0.1em] uppercase ${
+                                isPlaying ? "text-rk-yellow" : "text-rk-grey"
+                              }`}
+                            >
+                              0{idx + 1} • {item.aspectRatio} • {item.formatLabel}
+                            </p>
+                            <p className="mt-1 font-display text-lg leading-tight font-bold text-rk-white group-hover:text-rk-yellow">
                               {item.title}
                             </p>
                           </div>
@@ -822,15 +824,22 @@ export function StudioHomeView({
 
       <SiteFooter region={region} categories={categories} settings={settings} />
 
-      {/* Subtle Floating Quick-Connect Bar (hidden when modal/player open) */}
+      {/* Mobile Sticky Bottom Dock — Zero Floating Button Overlap */}
+      <MobileBottomBar
+        region={region}
+        instagramUrl={settings.instagram}
+        hidden={Boolean(selectedProject) || enquiryOpen}
+      />
+
+      {/* Subtle Desktop-Only WhatsApp Pill */}
       {!selectedProject && !enquiryOpen ? (
-        <div className="fixed right-3 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 sm:right-6 sm:bottom-6">
+        <div className="fixed right-6 bottom-6 z-30 hidden items-center gap-2 md:flex">
           <a
             href={settings.instagram || INSTAGRAM_URL}
             target="_blank"
             rel="noreferrer"
             aria-label="Follow RK Media Works on Instagram"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-rk-border-strong bg-rk-black/90 text-rk-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-rk-yellow hover:text-rk-yellow sm:h-12 sm:w-12"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-rk-border-strong bg-rk-black/90 text-rk-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-rk-yellow hover:text-rk-yellow"
           >
             <Instagram className="h-5 w-5" aria-hidden="true" />
           </a>
@@ -839,10 +848,10 @@ export function StudioHomeView({
             target="_blank"
             rel="noreferrer"
             aria-label="Chat with RK Media Works on WhatsApp"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-3.5 font-mono text-[11px] font-bold text-[#071c0e] uppercase shadow-xl transition-transform hover:scale-105 sm:h-12 sm:px-4"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-4 font-mono text-[11px] font-bold text-[#071c0e] uppercase shadow-xl transition-transform hover:scale-105"
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            WhatsApp
           </a>
         </div>
       ) : null}
