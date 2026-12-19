@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { PortfolioExplorer } from "@/components/portfolio/PortfolioExplorer";
 import {
-  getActiveCategoriesWithCounts,
+  getGenreShowcaseData,
   getProjects,
   getSettings,
 } from "@/lib/store";
@@ -23,9 +23,9 @@ export default async function RegionWorkPage({
   const region: RegionCode = raw;
   const { category } = await searchParams;
 
-  const [projects, categories, settings] = await Promise.all([
+  const [projects, genres, settings] = await Promise.all([
     getProjects({ status: "published" }),
-    getActiveCategoriesWithCounts(),
+    getGenreShowcaseData(),
     getSettings(),
   ]);
 
@@ -33,8 +33,8 @@ export default async function RegionWorkPage({
     <PortfolioExplorer
       region={region}
       projects={projects}
-      categories={categories}
-      initialCategory={category || "all"}
+      genres={genres}
+      initialCategory={category || ""}
       settings={settings}
     />
   );

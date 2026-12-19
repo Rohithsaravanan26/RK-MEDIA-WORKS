@@ -5,6 +5,7 @@ import type {
   CategoryRecord,
   DriveSyncState,
   EnquiryRecord,
+  GenreShowcaseItem,
   PricingPackage,
   ProjectRecord,
   RegionCode,
@@ -62,6 +63,72 @@ export async function getActiveCategoriesWithCounts(): Promise<
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((c) => ({ ...c, projectCount: counts.get(c.slug) || 0 }))
     .filter((c) => c.projectCount > 0);
+}
+
+const PRIMARY_GENRE_ORDER = [
+  "event-edits",
+  "real-estate-edits",
+  "content-creator-edits",
+  "pre-wedding-edits",
+  "motion-graphics-and-ai-edits",
+];
+
+/**
+ * Rich genre showcase data for the homepage Genre Hub & dedicated Genre pages.
+ * Automatically derives real counts, real Drive cover thumbnails, and dominant
+ * portrait/landscape aspect ratios from published projects.
+ */
+export async function getGenreShowcaseData(): Promise<GenreShowcaseItem[]> {
+  const db = await readLocalDb();
+  const grouped = new Map<string, ProjectRecord[]>();
+
+  for (const p of db.projects) {
+    if (p.status !== "published") continue;
+    const list = grouped.get(p.categorySlug) || [];
+    list.push(p);
+    grouped.set(p.categorySlug, list);
+  }
+
+  const items: GenreShowcaseItem[] = [];
+  for (const cat of db.categories) {
+    if (cat.isHidden) continue;
+    const list = (grouped.get(cat.slug) || []).sort((a, b) => a.sortOrder - b.sortOrder);
+    if (list.length === 0) continue;
+
+    let portraitCount = 0;
+    let landscapeCount = 0;
+    for (const p of list) {
+      if (p.aspectRatio === "9:16" || p.aspectRatio === "4:5") portraitCount++;
+      else landscapeCount++;
+    }
+
+    const dominantRatio: GenreShowcaseItem["dominantRatio"] =
+      portraitCount > 0 && landscapeCount > 0
+        ? "mixed"
+        : portraitCount >= landscapeCount
+          ? "9:16"
+          : "16:9";
+
+    const coverProject = list[0];
+    items.push({
+      ...cat,
+      projectCount: list.length,
+      realCoverUrl: coverProject?.posterUrl || cat.coverImage,
+      fallbackCoverUrl: coverProject?.fallbackPosterUrl || cat.coverImage,
+      dominantRatio,
+      isPrimary: PRIMARY_GENRE_ORDER.includes(cat.slug),
+    });
+  }
+
+  // Primary 5 genres first (in curated conversion order), then specialty 5
+  return items.sort((a, b) => {
+    const aIdx = PRIMARY_GENRE_ORDER.indexOf(a.slug);
+    const bIdx = PRIMARY_GENRE_ORDER.indexOf(b.slug);
+    if (aIdx >= 0 && bIdx >= 0) return aIdx - bIdx;
+    if (aIdx >= 0) return -1;
+    if (bIdx >= 0) return 1;
+    return a.sortOrder - b.sortOrder;
+  });
 }
 
 export async function getProjects(options?: {

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { StudioHomeView } from "@/components/home/StudioHomeView";
 import {
-  getActiveCategoriesWithCounts,
+  getGenreShowcaseData,
   getPricing,
   getProjects,
   getSettings,
@@ -21,10 +21,10 @@ export default async function RegionHomePage({
   }
   const region: RegionCode = raw;
 
-  const [bestOfWorks, allProjects, categories, pricing, settings] = await Promise.all([
+  const [bestOfWorks, allPublished, genres, pricing, settings] = await Promise.all([
     getProjects({ status: "published", bestOfWorksOnly: true }),
     getProjects({ status: "published" }),
-    getActiveCategoriesWithCounts(),
+    getGenreShowcaseData(),
     getPricing(region),
     getSettings(),
   ]);
@@ -33,8 +33,8 @@ export default async function RegionHomePage({
     <StudioHomeView
       region={region}
       bestOfWorks={bestOfWorks}
-      allProjects={allProjects}
-      categories={categories}
+      genres={genres}
+      totalWorksCount={allPublished.length}
       pricing={pricing}
       settings={settings}
     />

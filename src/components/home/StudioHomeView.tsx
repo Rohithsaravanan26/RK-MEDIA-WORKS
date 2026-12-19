@@ -12,10 +12,9 @@ import {
   MessageCircle,
   Pause,
   Play,
-  Search,
   Sparkles,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CREATIVE_PILLARS,
   INSTAGRAM_URL,
@@ -25,7 +24,7 @@ import {
   formatCurrency,
 } from "@/lib/constants";
 import type {
-  CategoryRecord,
+  GenreShowcaseItem,
   PricingPackage,
   ProjectRecord,
   RegionCode,
@@ -50,8 +49,8 @@ import { VideoPoster } from "@/components/portfolio/VideoPoster";
 interface StudioHomeViewProps {
   region: RegionCode;
   bestOfWorks: ProjectRecord[];
-  allProjects: ProjectRecord[];
-  categories: Array<CategoryRecord & { projectCount: number }>;
+  genres: GenreShowcaseItem[];
+  totalWorksCount: number;
   pricing: PricingPackage[];
   settings: StudioSettings;
 }
@@ -82,8 +81,8 @@ const HERO_FRAMES = [
 export function StudioHomeView({
   region,
   bestOfWorks,
-  allProjects,
-  categories,
+  genres,
+  totalWorksCount,
   pricing,
   settings,
 }: StudioHomeViewProps) {
@@ -93,9 +92,9 @@ export function StudioHomeView({
   // Interactive Homepage Screening Theater (Best of Works)
   const [theaterIdx, setTheaterIdx] = useState(0);
   const theaterPlayerRef = useRef<HTMLDivElement>(null);
-  const activeTheaterWork = bestOfWorks[theaterIdx] || bestOfWorks[0] || allProjects[0];
+  const activeTheaterWork = bestOfWorks[theaterIdx] || bestOfWorks[0];
 
-  // Preload all 5 featured thumbnails so switching cuts is instantaneous (0ms flash)
+  // Preload all 5 featured thumbnails for 0ms flash switching
   useEffect(() => {
     for (const item of bestOfWorks) {
       if (!item.posterUrl) continue;
@@ -113,12 +112,6 @@ export function StudioHomeView({
     }
   };
 
-  // Interactive All-Works Showcase Explorer
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(12);
-
-  // Lightbox player with full Prev/Next playlist queue
   const [selectedProject, setSelectedProject] = useState<ProjectRecord | null>(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [defaultProjectType, setDefaultProjectType] = useState<string | undefined>(
@@ -136,31 +129,13 @@ export function StudioHomeView({
     return () => window.clearInterval(id);
   }, [reelPaused]);
 
-  const filteredWorks = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return allProjects.filter((p) => {
-      const catOk =
-        activeCategory === "all"
-          ? true
-          : activeCategory === "best"
-            ? p.isBestOfWorks
-            : p.categorySlug === activeCategory;
-      if (!catOk) return false;
-      if (!q) return true;
-      return (
-        p.title.toLowerCase().includes(q) ||
-        p.driveFolderName.toLowerCase().includes(q) ||
-        p.formatLabel.toLowerCase().includes(q)
-      );
-    });
-  }, [allProjects, activeCategory, searchQuery]);
-
-  const displayedWorks = filteredWorks.slice(0, visibleCount);
-
   const openEnquiry = (type?: string) => {
     setDefaultProjectType(type);
     setEnquiryOpen(true);
   };
+
+  const primaryGenres = genres.filter((g) => g.isPrimary);
+  const specialtyGenres = genres.filter((g) => !g.isPrimary);
 
   return (
     <div className="relative min-h-screen bg-rk-black text-rk-white">
@@ -172,7 +147,7 @@ export function StudioHomeView({
         {/* ═══════════════════════════════════════════════════════
             SECTION 01 — INTERACTIVE CINEMATIC HERO
         ═══════════════════════════════════════════════════════ */}
-        <section className="relative flex min-h-[96svh] flex-col justify-end overflow-hidden bg-rk-black pt-24 pb-12 sm:pb-16 lg:pb-18">
+        <section className="relative flex min-h-[92svh] flex-col justify-end overflow-hidden bg-rk-black pt-24 pb-12 sm:min-h-[96svh] sm:pb-16 lg:pb-18">
           <div className="absolute inset-0">
             <AnimatePresence mode="sync">
               <motion.div
@@ -198,7 +173,6 @@ export function StudioHomeView({
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-            {/* Live Stats + REC Badge */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -208,7 +182,7 @@ export function StudioHomeView({
               <span className="inline-flex items-center gap-2 border border-rk-border-strong bg-rk-black/75 px-3 py-1.5 backdrop-blur-sm">
                 <span className="h-2 w-2 rec-dot rec-dot-pulse" aria-hidden="true" />
                 <span className="slate-label text-rk-white">
-                  {allProjects.length} REAL EDITS • READY TO PLAY
+                  {totalWorksCount} REAL EDITS • {genres.length} GENRES
                 </span>
               </span>
               <span className="slate-label text-rk-yellow">
@@ -236,19 +210,18 @@ export function StudioHomeView({
                     : "Basic Edits $75 • Fast & Retention Edits $90"}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-rk-white/80 sm:text-base">
-                  Watch all {allProjects.length} real projects from our Google Drive archive
-                  directly below — no downloading, no jumping away. Weddings, pre-weddings,
-                  events, real estate, creator reels, and AI edits.
+                  Explore our curated showreel or jump straight into your project genre —
+                  weddings, pre-weddings, real estate, live events, creator reels, and AI edits.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
-                  href="#theater"
+                  href="#genres"
                   className="col-span-2 inline-flex items-center justify-center gap-2 bg-rk-yellow px-6 py-3.5 font-mono text-[11px] font-semibold tracking-[0.13em] text-rk-black uppercase transition-transform hover:-translate-y-0.5 sm:col-span-1"
                 >
-                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  Watch Showreel
+                  Browse By Genre
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={WHATSAPP_BASE_URL}
@@ -316,13 +289,11 @@ export function StudioHomeView({
 
             {activeTheaterWork ? (
               <div className="grid gap-8 lg:grid-cols-12 lg:gap-7">
-                {/* Clean Edge-to-Edge Screening Player on Mobile */}
                 <div
                   ref={theaterPlayerRef}
                   className="min-w-0 scroll-mt-16 lg:col-span-8"
                 >
                   <div className="overflow-hidden border-y border-rk-border-strong bg-black sm:rounded-sm sm:border sm:shadow-2xl">
-                    {/* Slim 1-Line Header (38px) */}
                     <div className="flex h-10 items-center justify-between gap-3 border-b border-rk-border/70 bg-rk-black px-4 sm:px-5">
                       <span className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-rk-yellow uppercase">
                         <span className="h-1.5 w-1.5 shrink-0 rec-dot rec-dot-pulse" aria-hidden="true" />
@@ -364,7 +335,6 @@ export function StudioHomeView({
                       </span>
                     </div>
 
-                    {/* Clean 1-Row Footer: Title + Compact WhatsApp CTA */}
                     <div className="flex items-center justify-between gap-3 border-t border-rk-border/70 bg-rk-black px-4 py-3.5 sm:px-5 sm:py-4">
                       <h3 className="min-w-0 font-display text-xl leading-tight font-bold text-rk-white sm:text-3xl">
                         {activeTheaterWork.title}
@@ -385,7 +355,6 @@ export function StudioHomeView({
                   </div>
                 </div>
 
-                {/* Breathable Editorial Playlist Rows (Zero Nested Borders, Zero Truncation) */}
                 <div className="min-w-0 px-5 sm:px-0 lg:col-span-4">
                   <p className="slate-label border-b border-rk-border pb-3 text-rk-grey">
                     Featured Cuts ({bestOfWorks.length})
@@ -404,7 +373,6 @@ export function StudioHomeView({
                               : "hover:bg-rk-black/35"
                           }`}
                         >
-                          {/* Crisp 3px Signature Yellow Active Bar */}
                           <span
                             aria-hidden="true"
                             className={`absolute top-2 bottom-2 left-0 w-[3px] rounded-full transition-colors ${
@@ -447,184 +415,132 @@ export function StudioHomeView({
         </section>
 
         {/* ═══════════════════════════════════════════════════════
-            SECTION 03 — ALL 63 REAL WORKS (Interactive Filter + Search)
+            SECTION 03 — BROWSE BY GENRE (Replaces 63-video wall)
         ═══════════════════════════════════════════════════════ */}
         <section
-          id="all-works"
-          className="border-t border-rk-border bg-rk-black px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
+          id="genres"
+          className="scroll-mt-16 border-t border-rk-border bg-rk-black px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
         >
           <div className="mx-auto max-w-[1440px]">
-            <div className="flex flex-col justify-between gap-6 border-b border-rk-border pb-8 lg:flex-row lg:items-end">
+            <CinemaReveal className="flex flex-col justify-between gap-4 border-b border-rk-border pb-8 md:flex-row md:items-end">
               <div>
                 <p className="slate-label text-rk-yellow">
-                  02 / Complete Portfolio Library • {allProjects.length} Real Edits
+                  02 / Choose Your Genre • {genres.length} Collections
                 </p>
-                <h2 className="mt-2.5 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-rk-white">
-                  Explore Every Work
+                <h2 className="mt-2.5 font-display text-[clamp(2.4rem,5.8vw,4.8rem)] leading-[0.9] font-bold text-rk-white">
+                  Jump Straight Into Your Style
                 </h2>
+                <p className="mt-2.5 max-w-xl text-sm text-rk-grey sm:text-base">
+                  Pick a genre below to view only the edits relevant to your project —
+                  clean, focused, and distraction-free.
+                </p>
               </div>
-
-              {/* Instant Search Input */}
-              <div className="relative w-full lg:w-80">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rk-grey"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setVisibleCount(12);
-                  }}
-                  placeholder="Search wedding, event, AI, real estate..."
-                  aria-label="Search portfolio videos"
-                  className="w-full border border-rk-border-strong bg-rk-charcoal py-3 pr-4 pl-10 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Sticky Category Filter Tabs — smooth edge-to-edge swipe while roaming all 63 works */}
-            <div className="sticky top-16 z-20 -mx-5 mt-5 border-b border-rk-border/60 bg-rk-black/92 px-5 py-3 backdrop-blur-md sm:top-[72px] sm:mx-0 sm:px-0">
-              <div
-                role="tablist"
-                aria-label="Filter all portfolio works by category"
-                className="no-scrollbar flex gap-2 overflow-x-auto"
+              <Link
+                href={`/${region}/work?category=all`}
+                className="group inline-flex shrink-0 items-center gap-2 slate-label text-rk-white/85 transition-colors hover:text-rk-yellow"
               >
-              {[
-                { slug: "all", label: `All Works (${allProjects.length})` },
-                { slug: "best", label: `Best of Works (${bestOfWorks.length})` },
-                ...categories.map((c) => ({
-                  slug: c.slug,
-                  label: `${c.displayName} (${c.projectCount})`,
-                })),
-              ].map((tab) => {
-                const active = activeCategory === tab.slug;
+                Full Archive ({totalWorksCount})
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </CinemaReveal>
+
+            {/* Primary 5 Signature Genre Doors (Asymmetric Editorial Spread) */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+              {primaryGenres.map((genre, idx) => {
+                const spanClasses = [
+                  "lg:col-span-7",
+                  "lg:col-span-5",
+                  "lg:col-span-4",
+                  "lg:col-span-4",
+                  "lg:col-span-4",
+                ];
                 return (
-                  <button
-                    key={tab.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      setActiveCategory(tab.slug);
-                      setVisibleCount(12);
-                    }}
-                    className={`relative shrink-0 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
-                      active
-                        ? "font-semibold text-rk-black"
-                        : "border border-rk-border text-rk-white/80 hover:border-rk-yellow hover:text-rk-yellow"
-                    }`}
+                  <CinemaReveal
+                    key={genre.id}
+                    delay={idx * 0.04}
+                    className={spanClasses[idx] || "lg:col-span-4"}
                   >
-                    {active ? (
-                      <motion.span
-                        layoutId="home-work-filter-pill"
-                        transition={{ duration: 0.28, ease: CINEMA_EASE }}
-                        className="absolute inset-0 bg-rk-yellow"
-                        aria-hidden="true"
+                    <Link
+                      href={`/${region}/work?category=${genre.slug}`}
+                      className="group relative flex h-56 flex-col justify-end overflow-hidden rounded-sm border border-rk-border bg-rk-charcoal p-5 transition-all duration-300 hover:border-rk-yellow active:scale-[0.985] sm:h-68 sm:p-6"
+                    >
+                      <VideoPoster
+                        src={genre.realCoverUrl}
+                        fallbackSrc={genre.fallbackCoverUrl}
+                        alt={`${genre.displayName} edits`}
+                        className="absolute inset-0 h-full w-full object-cover opacity-65 brightness-105 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-80"
                       />
-                    ) : null}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
+                      <div className="absolute inset-0 bg-gradient-to-t from-rk-black via-rk-black/48 to-rk-black/15" />
+
+                      {/* Count Badge */}
+                      <span className="absolute top-3.5 right-3.5 rounded-full border border-rk-border-strong bg-rk-black/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-rk-yellow uppercase backdrop-blur-sm">
+                        {genre.projectCount} {genre.projectCount === 1 ? "Edit" : "Edits"}
+                      </span>
+
+                      <div className="relative z-10 flex items-end justify-between gap-4">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[10px] tracking-[0.12em] text-rk-white/75 uppercase">
+                            0{idx + 1} •{" "}
+                            {genre.dominantRatio === "9:16"
+                              ? "Vertical Reels"
+                              : genre.dominantRatio === "16:9"
+                                ? "Widescreen"
+                                : "Mixed Formats"}
+                          </p>
+                          <h3 className="mt-1 font-display text-3xl leading-none font-bold text-rk-white transition-colors group-hover:text-rk-yellow sm:text-4xl">
+                            {genre.displayName}
+                          </h3>
+                          <p className="mt-1.5 line-clamp-2 max-w-sm text-xs leading-relaxed text-rk-white/75">
+                            {genre.shortDescription}
+                          </p>
+                        </div>
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rk-white/30 bg-rk-black/60 text-rk-white transition-all group-hover:border-rk-yellow group-hover:bg-rk-yellow group-hover:text-rk-black">
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                      </div>
+                    </Link>
+                  </CinemaReveal>
                 );
               })}
-              </div>
             </div>
 
-            {/* Real Playable Video Thumbnail Grid */}
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {displayedWorks.map((project) => (
-                <article
-                  key={project.id}
-                  className="group flex flex-col overflow-hidden border border-rk-border bg-rk-charcoal transition-all duration-300 hover:-translate-y-1 hover:border-rk-yellow/75"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="relative block aspect-video w-full overflow-hidden bg-rk-black text-left"
-                  >
-                    <VideoPoster
-                      src={project.posterUrl}
-                      fallbackSrc={project.fallbackPosterUrl}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-rk-black/80 via-transparent to-rk-black/20" />
-                    <span className="absolute top-2.5 left-2.5 border border-rk-border-strong bg-rk-black/75 px-2 py-0.5 font-mono text-[9px] tracking-[0.12em] text-rk-yellow uppercase">
-                      {project.formatLabel}
-                    </span>
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-rk-yellow/80 bg-rk-black/70 text-rk-yellow shadow-lg transition-transform duration-300 group-hover:scale-110">
-                        <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
-                      </span>
-                    </span>
-                  </button>
-
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <p className="truncate font-mono text-[10px] tracking-[0.12em] text-rk-grey uppercase">
-                        {project.driveFolderName}
-                      </p>
-                      <h3 className="mt-1 truncate font-display text-xl font-bold text-rk-white group-hover:text-rk-yellow">
-                        {project.title}
-                      </h3>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between border-t border-rk-border/70 pt-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className="font-mono text-[10px] font-semibold tracking-[0.12em] text-rk-yellow uppercase hover:text-rk-white"
-                      >
-                        Play Video
-                      </button>
-                      <Link
-                        href={`/${region}/work/${project.slug}`}
-                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.1em] text-rk-grey uppercase hover:text-rk-yellow"
-                      >
-                        Page
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {displayedWorks.length === 0 ? (
-              <div className="mt-8 border border-rk-border bg-rk-charcoal p-12 text-center">
-                <p className="font-display text-2xl text-rk-white">
-                  No matching edits found
+            {/* Specialty 5 Genre Doors (Clean 2-Col Mobile / 5-Col Desktop Tiles) */}
+            {specialtyGenres.length > 0 ? (
+              <div className="mt-6">
+                <p className="slate-label mb-3 text-rk-grey">
+                  More Specialized Genres
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setActiveCategory("all");
-                  }}
-                  className="mt-4 bg-rk-yellow px-5 py-2.5 font-mono text-xs font-semibold text-rk-black uppercase"
-                >
-                  Reset Filters
-                </button>
-              </div>
-            ) : null}
-
-            {/* Load More / Show All */}
-            {filteredWorks.length > visibleCount ? (
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((c) => c + 12)}
-                  className="border border-rk-yellow bg-rk-yellow/10 px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-rk-yellow uppercase transition-colors hover:bg-rk-yellow hover:text-rk-black"
-                >
-                  Load More ({filteredWorks.length - visibleCount} remaining)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount(filteredWorks.length)}
-                  className="border border-rk-border-strong px-6 py-3.5 font-mono text-xs tracking-[0.12em] text-rk-white/80 uppercase hover:border-rk-yellow hover:text-rk-yellow"
-                >
-                  Show All {filteredWorks.length}
-                </button>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  {specialtyGenres.map((genre, i) => (
+                    <Link
+                      key={genre.id}
+                      href={`/${region}/work?category=${genre.slug}`}
+                      className="group relative flex h-40 flex-col justify-end overflow-hidden rounded-sm border border-rk-border bg-rk-charcoal p-4 transition-all hover:border-rk-yellow active:scale-[0.985] sm:h-44"
+                    >
+                      <VideoPoster
+                        src={genre.realCoverUrl}
+                        fallbackSrc={genre.fallbackCoverUrl}
+                        alt={`${genre.displayName} edits`}
+                        className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-75"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-rk-black via-rk-black/50 to-transparent" />
+                      <div className="relative z-10">
+                        <p className="font-mono text-[10px] tracking-[0.1em] text-rk-yellow uppercase">
+                          {genre.projectCount} {genre.projectCount === 1 ? "Cut" : "Cuts"}
+                        </p>
+                        <h3 className="mt-0.5 font-display text-xl leading-tight font-bold text-rk-white group-hover:text-rk-yellow">
+                          {genre.displayName}
+                        </h3>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="sr-only"
+                      >
+                        Explore genre {i + 6}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             ) : null}
           </div>
@@ -635,24 +551,24 @@ export function StudioHomeView({
         ═══════════════════════════════════════════════════════ */}
         <section
           id="pricing"
-          className="border-t border-rk-border bg-rk-charcoal px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+          className="scroll-mt-16 border-t border-rk-border bg-rk-charcoal px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
         >
           <div className="mx-auto max-w-[1440px]">
-            <CinemaReveal className="flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+            <CinemaReveal className="flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
               <div>
                 <p className="flex items-center gap-2 slate-label text-rk-yellow">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   03 / Competitive Pricing &amp; Combo Packs •{" "}
                   {region === "india" ? "India (INR)" : "US & Global (USD)"}
                 </p>
-                <h2 className="mt-2.5 font-display text-[clamp(2.5rem,5.5vw,4.8rem)] font-bold text-rk-white">
+                <h2 className="mt-2.5 font-display text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[0.9] font-bold text-rk-white">
                   {region === "india"
                     ? "Starts At ₹1,500. Save More In Combos."
                     : "$75 Basic • $90 Fast & Retention."}
                 </h2>
               </div>
 
-              <div className="inline-flex border border-rk-border-strong bg-rk-black p-1">
+              <div className="inline-flex self-start border border-rk-border-strong bg-rk-black p-1 md:self-auto">
                 <Link
                   href="/india#pricing"
                   className={`px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
@@ -676,7 +592,6 @@ export function StudioHomeView({
               </div>
             </CinemaReveal>
 
-            {/* 5 Strategic Packages Grid */}
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {pricing.map((pkg, idx) => (
                 <CinemaReveal key={pkg.id} delay={idx * 0.04}>
@@ -751,7 +666,7 @@ export function StudioHomeView({
                         )}
                         target="_blank"
                         rel="noreferrer"
-                        className={`flex w-full items-center justify-center gap-2 py-3 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                        className={`flex w-full items-center justify-center gap-2 py-3 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase transition-all active:scale-[0.98] ${
                           pkg.isPopular
                             ? "bg-rk-yellow text-rk-black hover:bg-rk-white"
                             : "border border-rk-yellow/70 text-rk-yellow hover:bg-rk-yellow hover:text-rk-black"
@@ -766,7 +681,6 @@ export function StudioHomeView({
               ))}
             </div>
 
-            {/* Interactive Volume Discount Quote Builder */}
             <PricingCalculator region={region} />
           </div>
         </section>
@@ -776,13 +690,13 @@ export function StudioHomeView({
         ═══════════════════════════════════════════════════════ */}
         <section
           id="approach"
-          className="border-t border-rk-border bg-rk-black px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
+          className="border-t border-rk-border bg-rk-black px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="grid gap-10 lg:grid-cols-12">
               <CinemaReveal className="lg:col-span-5">
                 <p className="slate-label text-rk-yellow">04 / Why Creators Choose Us</p>
-                <h2 className="mt-3 font-display text-[clamp(2.5rem,5.2vw,4.4rem)] font-bold leading-[0.9] text-rk-white">
+                <h2 className="mt-3 font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-bold leading-[0.9] text-rk-white">
                   Built For Attention, Pacing &amp; <span className="text-rk-yellow">Impact.</span>
                 </h2>
                 <p className="mt-5 max-w-md text-sm leading-relaxed text-rk-grey">
@@ -793,7 +707,7 @@ export function StudioHomeView({
 
               <div className="grid gap-px bg-rk-border sm:grid-cols-2 lg:col-span-7">
                 {CREATIVE_PILLARS.map((pillar) => (
-                  <div key={pillar.index} className="bg-rk-black p-7">
+                  <div key={pillar.index} className="bg-rk-black p-6 sm:p-7">
                     <span className="font-mono text-xs text-rk-yellow">
                       {pillar.index}
                     </span>
@@ -806,9 +720,12 @@ export function StudioHomeView({
               </div>
             </div>
 
-            <div className="mt-16 grid gap-6 border-t border-rk-border pt-12 md:grid-cols-5">
+            <div className="mt-14 grid gap-6 border-t border-rk-border pt-10 md:grid-cols-5">
               {WORKFLOW_STEPS.map((item) => (
-                <div key={item.step} className="border-t-2 border-rk-border pt-5 hover:border-rk-yellow transition-colors">
+                <div
+                  key={item.step}
+                  className="border-t-2 border-rk-border pt-5 transition-colors hover:border-rk-yellow"
+                >
                   <span className="font-mono text-xs text-rk-yellow">
                     STEP {item.step}
                   </span>
@@ -829,19 +746,19 @@ export function StudioHomeView({
         ═══════════════════════════════════════════════════════ */}
         <section
           id="contact"
-          className="border-t border-rk-border bg-rk-charcoal px-5 py-24 sm:px-8 lg:px-12"
+          className="border-t border-rk-border bg-rk-charcoal px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
         >
           <div className="mx-auto max-w-[1440px]">
             <p className="flex items-center gap-2 slate-label text-rk-yellow">
               <span className="h-2 w-2 rec-dot rec-dot-pulse" aria-hidden="true" />
               Let&apos;s Edit Your Next Hit
             </p>
-            <h2 className="mt-4 max-w-5xl font-display text-[clamp(2.8rem,8vw,7rem)] font-bold leading-[0.88] text-rk-white">
+            <h2 className="mt-4 max-w-5xl font-display text-[clamp(2.6rem,8vw,6.8rem)] font-bold leading-[0.88] text-rk-white">
               READY TO TURN YOUR FOOTAGE INTO{" "}
               <span className="text-rk-yellow">SOMETHING UNFORGETTABLE?</span>
             </h2>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <a
                 href={WHATSAPP_BASE_URL}
                 target="_blank"
@@ -873,9 +790,8 @@ export function StudioHomeView({
         </section>
       </main>
 
-      <SiteFooter region={region} categories={categories} settings={settings} />
+      <SiteFooter region={region} categories={genres} settings={settings} />
 
-      {/* Mobile Sticky Bottom Dock — Zero Floating Button Overlap */}
       <MobileBottomBar
         region={region}
         instagramUrl={settings.instagram}
@@ -909,7 +825,7 @@ export function StudioHomeView({
 
       <VideoLightboxDialog
         project={selectedProject}
-        playlist={filteredWorks}
+        playlist={bestOfWorks}
         region={region}
         onSelectProject={(p) => setSelectedProject(p)}
         onClose={() => setSelectedProject(null)}
@@ -918,7 +834,7 @@ export function StudioHomeView({
       <EnquiryModal
         open={enquiryOpen}
         region={region}
-        categories={categories}
+        categories={genres}
         defaultProjectType={defaultProjectType}
         onClose={() => setEnquiryOpen(false)}
       />

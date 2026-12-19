@@ -30,7 +30,10 @@ export function MobileBottomBar({
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
       return;
     }
-    const worksEl = document.getElementById("all-works") || document.getElementById("theater");
+    const worksEl =
+      document.getElementById("genres") ||
+      document.getElementById("all-works") ||
+      document.getElementById("theater");
     const pricingEl = document.getElementById("pricing");
     const targets = [worksEl, pricingEl].filter(Boolean) as Element[];
     if (targets.length === 0) return;
@@ -61,7 +64,7 @@ export function MobileBottomBar({
     >
       <div className="grid h-[58px] grid-cols-4 items-center px-1">
         <Link
-          href={`/${region}#all-works`}
+          href={`/${region}#genres`}
           className={`relative flex flex-col items-center justify-center gap-1 py-1 transition-colors active:scale-95 ${
             activeSection === "works" ? "text-rk-yellow" : "text-rk-white/75"
           }`}

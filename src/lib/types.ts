@@ -18,6 +18,14 @@ export interface CategoryRecord {
   isHidden?: boolean;
 }
 
+export interface GenreShowcaseItem extends CategoryRecord {
+  projectCount: number;
+  realCoverUrl: string;
+  fallbackCoverUrl: string;
+  dominantRatio: "9:16" | "16:9" | "mixed";
+  isPrimary: boolean;
+}
+
 export interface ProjectRecord {
   id: string;
   slug: string;
