@@ -5,14 +5,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Check,
   Film,
   Instagram,
   MessageCircle,
   Pause,
   Play,
-  Sparkles,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -21,7 +18,6 @@ import {
   WHATSAPP_BASE_URL,
   WORKFLOW_STEPS,
   buildWhatsAppLink,
-  formatCurrency,
 } from "@/lib/constants";
 import type {
   GenreShowcaseItem,
@@ -41,7 +37,7 @@ import {
   SlateLineReveal,
 } from "@/components/motion/CinemaReveal";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
-import { PricingCalculator } from "@/components/pricing/PricingCalculator";
+import { PricingSection } from "@/components/pricing/PricingSection";
 import { GenreDirectorySection } from "@/components/portfolio/GenreDirectorySection";
 import { SmartVideoPlayer } from "@/components/portfolio/SmartVideoPlayer";
 import { VideoLightboxDialog } from "@/components/portfolio/VideoLightboxDialog";
@@ -424,141 +420,7 @@ export function StudioHomeView({
         {/* ═══════════════════════════════════════════════════════
             SECTION 04 — COMPETITIVE STRATEGIC PRICING + CALCULATOR
         ═══════════════════════════════════════════════════════ */}
-        <section
-          id="pricing"
-          className="scroll-mt-16 border-t border-rk-border bg-rk-charcoal px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
-        >
-          <div className="mx-auto max-w-[1440px]">
-            <CinemaReveal className="flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
-              <div>
-                <p className="flex items-center gap-2 slate-label text-rk-yellow">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  03 / Competitive Pricing &amp; Combo Packs •{" "}
-                  {region === "india" ? "India (INR)" : "US & Global (USD)"}
-                </p>
-                <h2 className="mt-2.5 font-display text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[0.9] font-bold text-rk-white">
-                  {region === "india"
-                    ? "Starts At ₹1,500. Save More In Combos."
-                    : "$75 Basic • $90 Fast & Retention."}
-                </h2>
-              </div>
-
-              <div className="inline-flex self-start border border-rk-border-strong bg-rk-black p-1 md:self-auto">
-                <Link
-                  href="/india#pricing"
-                  className={`px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-                    region === "india"
-                      ? "bg-rk-yellow font-semibold text-rk-black"
-                      : "text-rk-grey hover:text-rk-white"
-                  }`}
-                >
-                  India • ₹ INR
-                </Link>
-                <Link
-                  href="/global#pricing"
-                  className={`px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-                    region === "global"
-                      ? "bg-rk-yellow font-semibold text-rk-black"
-                      : "text-rk-grey hover:text-rk-white"
-                  }`}
-                >
-                  US / Global • $ USD
-                </Link>
-              </div>
-            </CinemaReveal>
-
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {pricing.map((pkg, idx) => (
-                <CinemaReveal key={pkg.id} delay={idx * 0.04}>
-                  <div
-                    className={`flex h-full flex-col justify-between border p-6 sm:p-7 transition-colors ${
-                      pkg.isPopular
-                        ? "border-rk-yellow bg-rk-black shadow-[0_0_40px_rgba(255,208,0,0.08)]"
-                        : "border-rk-border bg-rk-black/75 hover:border-rk-border-strong"
-                    }`}
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={`px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] uppercase ${
-                            pkg.isPopular
-                              ? "bg-rk-yellow text-rk-black"
-                              : "border border-rk-border-strong text-rk-yellow"
-                          }`}
-                        >
-                          {pkg.badgeLabel || "Package"}
-                        </span>
-                        {pkg.savingsLabel ? (
-                          <span className="bg-rk-red px-2 py-0.5 font-mono text-[10px] font-semibold text-white uppercase">
-                            {pkg.savingsLabel}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <h3 className="mt-4 font-display text-3xl font-bold text-rk-white">
-                        {pkg.name}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-rk-grey">{pkg.subtitle}</p>
-
-                      <div className="mt-5 border-y border-rk-border py-4">
-                        <span className="font-display text-5xl font-bold text-rk-white">
-                          {formatCurrency(pkg.priceAmount, pkg.currency)}
-                        </span>
-                        <span className="ml-2 font-mono text-xs text-rk-grey uppercase">
-                          {pkg.billingLabel}
-                        </span>
-                        {pkg.perEditLabel ? (
-                          <p className="mt-1.5 font-mono text-[11px] text-rk-yellow">
-                            {pkg.perEditLabel}
-                          </p>
-                        ) : null}
-                      </div>
-
-                      <ul className="mt-5 space-y-2.5">
-                        {pkg.deliverables.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2.5 text-sm text-rk-white/85"
-                          >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-rk-yellow"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-7 space-y-2.5 border-t border-rk-border/70 pt-5">
-                      <p className="flex justify-between font-mono text-[10px] text-rk-grey uppercase">
-                        <span>{pkg.revisions}</span>
-                        <span>{pkg.turnaround}</span>
-                      </p>
-                      <a
-                        href={buildWhatsAppLink(
-                          `Hi RK Media Works! I'm interested in the "${pkg.name}" package (${formatCurrency(pkg.priceAmount, pkg.currency)} ${pkg.billingLabel}).`,
-                        )}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`flex w-full items-center justify-center gap-2 py-3 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase transition-all active:scale-[0.98] ${
-                          pkg.isPopular
-                            ? "bg-rk-yellow text-rk-black hover:bg-rk-white"
-                            : "border border-rk-yellow/70 text-rk-yellow hover:bg-rk-yellow hover:text-rk-black"
-                        }`}
-                      >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        Book on WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                </CinemaReveal>
-              ))}
-            </div>
-
-            <PricingCalculator region={region} />
-          </div>
-        </section>
+        <PricingSection region={region} pricing={pricing} />
 
         {/* ═══════════════════════════════════════════════════════
             SECTION 05 — CREATIVE APPROACH & WORKFLOW
