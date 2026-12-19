@@ -1,7 +1,8 @@
 "use client";
 
-import { CheckCircle2, Loader2, X } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { buildWhatsAppLink } from "@/lib/constants";
 import type { CategoryRecord, RegionCode } from "@/lib/types";
 
 interface EnquiryModalProps {
@@ -10,6 +11,14 @@ interface EnquiryModalProps {
   categories: CategoryRecord[];
   defaultProjectType?: string;
   onClose: () => void;
+}
+
+interface FieldErrors {
+  name?: string[];
+  email?: string[];
+  phone?: string[];
+  country?: string[];
+  message?: string[];
 }
 
 export function EnquiryModal({
@@ -21,8 +30,9 @@ export function EnquiryModal({
 }: EnquiryModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedSummary, setSubmittedSummary] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -32,22 +42,29 @@ export function EnquiryModal({
     defaultProjectType || categories[0]?.displayName || "Wedding Films",
   );
   const [budget, setBudget] = useState(
-    region === "india" ? "₹10,000 – ₹25,000" : "$300 – $750",
+    region === "india" ? "₹1,500 – ₹6,500" : "$75 – $375",
   );
   const [deadline, setDeadline] = useState("");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     setCountry(region === "india" ? "India" : "");
-    setBudget(region === "india" ? "₹10,000 – ₹25,000" : "$300 – $750");
+    setBudget(region === "india" ? "₹1,500 – ₹6,500" : "$75 – $375");
   }, [region]);
+
+  useEffect(() => {
+    if (defaultProjectType) {
+      setProjectType(defaultProjectType);
+    }
+  }, [defaultProjectType]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open) {
-      setSubmitted(false);
+      setSubmittedSummary(null);
       setError(null);
+      setFieldErrors({});
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
@@ -67,34 +84,53 @@ export function EnquiryModal({
 
   const budgetOptions =
     region === "india"
-      ? ["Under ₹10,000", "₹10,000 – ₹25,000", "₹25,000 – ₹50,000", "₹50,000+"]
-      : ["Under $300", "$300 – $750", "$750 – $1,500", "$1,500+"];
+      ? ["₹1,500 – ₹6,500", "₹6,500 – ₹15,000", "₹15,000 – ₹35,000", "₹35,000+"]
+      : ["$75 – $375", "$375 – $750", "$750 – $1,500", "$1,500+"];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
+    setFieldErrors({});
+
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      country: country.trim() || (region === "india" ? "India" : ""),
+      region,
+      projectType,
+      budget,
+      deadline,
+      message: message.trim(),
+    };
+
     try {
       const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          country: country || (region === "india" ? "India" : "International"),
-          region,
-          projectType,
-          budget,
-          deadline,
-          message,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Please check your details and try again.");
+        setError(data.error || "Please check the highlighted fields and try again.");
+        setFieldErrors(data.details || {});
       } else {
-        setSubmitted(true);
+        const waText = [
+          "Hi RK Media Works! Here is my project brief:",
+          `• Name: ${payload.name}`,
+          `• Email: ${payload.email}`,
+          payload.phone ? `• Phone: ${payload.phone}` : null,
+          `• Country: ${payload.country}`,
+          `• Project Type: ${payload.projectType}`,
+          `• Budget: ${payload.budget}`,
+          payload.deadline ? `• Deadline: ${payload.deadline}` : null,
+          `• Details: ${payload.message}`,
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        setSubmittedSummary(waText);
         setName("");
         setEmail("");
         setPhone("");
@@ -102,21 +138,24 @@ export function EnquiryModal({
         setMessage("");
       }
     } catch {
-      setError("Network error. Please try again.");
+      setError("Network error. You can also send your brief directly on WhatsApp below.");
     } finally {
       setSubmitting(false);
     }
   }
+
+  const inputBase =
+    "mt-1.5 w-full rounded-sm border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none";
 
   return (
     <dialog
       ref={dialogRef}
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="enquiry-dialog-title"
-      className="w-[min(94vw,660px)] text-rk-white"
+      className="w-[calc(100vw-20px)] max-w-[640px] text-rk-white"
     >
-      <div className="border border-rk-border-strong bg-rk-charcoal p-6 shadow-2xl sm:p-8">
-        <div className="flex items-start justify-between gap-4 border-b border-rk-border pb-5">
+      <div className="rounded-sm border border-rk-border-strong bg-rk-charcoal p-5 shadow-2xl sm:p-8">
+        <div className="flex items-start justify-between gap-4 border-b border-rk-border pb-4 sm:pb-5">
           <div>
             <p className="flex items-center gap-2 slate-label text-rk-yellow">
               <span className="h-2 w-2 rec-dot rec-dot-pulse" aria-hidden="true" />
@@ -133,54 +172,69 @@ export function EnquiryModal({
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close project enquiry form"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-rk-border text-rk-white transition-colors hover:border-rk-yellow hover:text-rk-yellow"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-rk-border text-rk-white transition-colors hover:border-rk-yellow hover:text-rk-yellow"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {submitted ? (
-          <div className="py-12 text-center">
+        {submittedSummary ? (
+          <div className="py-10 text-center">
             <CheckCircle2 className="mx-auto h-12 w-12 text-rk-yellow" aria-hidden="true" />
             <h2 className="mt-4 font-display text-3xl font-bold text-rk-white">
-              Enquiry Received
+              Project Brief Ready!
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-rk-grey">
-              Your project brief is logged in the RK Media Works studio desk. We will
-              follow up directly with next steps.
+              Your brief has been logged. For the fastest reply from RK Media Works,
+              send it straight to our WhatsApp in one tap.
             </p>
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-              className="mt-6 bg-rk-yellow px-6 py-3 font-mono text-xs font-semibold tracking-[0.12em] text-rk-black uppercase"
-            >
-              Back to Portfolio
-            </button>
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href={buildWhatsAppLink(submittedSummary)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#25D366] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.1em] text-[#071c0e] uppercase sm:w-auto"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Send on WhatsApp Now
+              </a>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                className="w-full rounded-sm border border-rk-border-strong px-6 py-3.5 font-mono text-xs tracking-[0.12em] text-rk-white uppercase hover:border-rk-yellow hover:text-rk-yellow sm:w-auto"
+              >
+                Done
+              </button>
+            </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4 sm:mt-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="slate-label text-rk-grey">Your Name *</span>
                 <input
                   type="text"
-                  required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none"
+                  className={`${inputBase} ${fieldErrors.name ? "border-rk-red" : "border-rk-border"}`}
                   placeholder="Full name"
                 />
+                {fieldErrors.name?.[0] ? (
+                  <span className="mt-1 block text-[11px] text-rk-red">{fieldErrors.name[0]}</span>
+                ) : null}
               </label>
               <label className="block">
                 <span className="slate-label text-rk-grey">Email Address *</span>
                 <input
                   type="email"
-                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none"
+                  className={`${inputBase} ${fieldErrors.email ? "border-rk-red" : "border-rk-border"}`}
                   placeholder="you@example.com"
                 />
+                {fieldErrors.email?.[0] ? (
+                  <span className="mt-1 block text-[11px] text-rk-red">{fieldErrors.email[0]}</span>
+                ) : null}
               </label>
             </div>
 
@@ -191,7 +245,7 @@ export function EnquiryModal({
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none"
+                  className={`${inputBase} border-rk-border`}
                   placeholder="+91 ... or international"
                 />
               </label>
@@ -199,12 +253,14 @@ export function EnquiryModal({
                 <span className="slate-label text-rk-grey">Country *</span>
                 <input
                   type="text"
-                  required
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none"
+                  className={`${inputBase} ${fieldErrors.country ? "border-rk-red" : "border-rk-border"}`}
                   placeholder="India, USA, UK..."
                 />
+                {fieldErrors.country?.[0] ? (
+                  <span className="mt-1 block text-[11px] text-rk-red">{fieldErrors.country[0]}</span>
+                ) : null}
               </label>
             </div>
 
@@ -214,7 +270,7 @@ export function EnquiryModal({
                 <select
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
-                  className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white focus:border-rk-yellow focus:outline-none"
+                  className={`${inputBase} border-rk-border`}
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.displayName}>
@@ -231,7 +287,7 @@ export function EnquiryModal({
                 <select
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white focus:border-rk-yellow focus:outline-none"
+                  className={`${inputBase} border-rk-border`}
                 >
                   {budgetOptions.map((opt) => (
                     <option key={opt} value={opt}>
@@ -248,20 +304,22 @@ export function EnquiryModal({
                 type="date"
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
-                className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white focus:border-rk-yellow focus:outline-none"
+                className={`${inputBase} border-rk-border`}
               />
             </label>
 
             <label className="block">
               <span className="slate-label text-rk-grey">Project Details *</span>
               <textarea
-                required
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="mt-1.5 w-full border border-rk-border bg-rk-black px-3.5 py-2.5 text-sm text-rk-white placeholder:text-rk-muted focus:border-rk-yellow focus:outline-none"
-                placeholder="Share your footage format, duration, platform, and creative references..."
+                className={`${inputBase} ${fieldErrors.message ? "border-rk-red" : "border-rk-border"}`}
+                placeholder="Share your edit style, video duration, platform (Reels/YouTube), or references..."
               />
+              {fieldErrors.message?.[0] ? (
+                <span className="mt-1 block text-[11px] text-rk-red">{fieldErrors.message[0]}</span>
+              ) : null}
             </label>
 
             {error ? (
@@ -273,12 +331,12 @@ export function EnquiryModal({
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 bg-rk-yellow py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-rk-black uppercase transition-colors hover:bg-rk-white disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-sm bg-rk-yellow py-3.5 font-mono text-xs font-semibold tracking-[0.14em] text-rk-black uppercase transition-colors hover:bg-rk-white disabled:opacity-60"
             >
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Sending Brief...
+                  Submitting Brief...
                 </>
               ) : (
                 "Send Project Brief"

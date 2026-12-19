@@ -1,5 +1,5 @@
 // AUTO-GENERATED FROM LIVE GOOGLE DRIVE FOLDER: 1_qPPlXMTr2M_IGJt52b4U4WLJDM-fhC-
-// Total real video works: 63 (with REAL measured portrait/landscape aspect ratios)
+// All 63 real video works with measured aspect ratios & faststart MP4 streams
 import type { ProjectRecord } from "./types";
 
 export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string })[] = [
@@ -158,8 +158,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CATERING EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=18dc_NTSJuCLfWICoVkIIhZP2QCz0hqH6&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/18dc_NTSJuCLfWICoVkIIhZP2QCz0hqH6/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/18dc_NTSJuCLfWICoVkIIhZP2QCz0hqH6/preview",
+    "videoUrl": "/videos/catering-edit-2-z0hqh6.mp4",
+    "previewVideoUrl": "/videos/catering-edit-2-z0hqh6.mp4",
     "description": "Catering Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Catering Edits",
@@ -168,7 +168,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 6,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/catering-edit-2-z0hqh6.mp4"
   },
   {
     "id": "drive-1ZjXjjudzodybkwGm1oYFW7u9LrxBJXOv",
@@ -185,8 +186,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CATERING EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1ZjXjjudzodybkwGm1oYFW7u9LrxBJXOv&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1ZjXjjudzodybkwGm1oYFW7u9LrxBJXOv/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1ZjXjjudzodybkwGm1oYFW7u9LrxBJXOv/preview",
+    "videoUrl": "/videos/catering.mp4",
+    "previewVideoUrl": "/videos/catering.mp4",
     "description": "Catering Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Catering Edits",
@@ -195,7 +196,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 7,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/catering.mp4"
   },
   {
     "id": "drive-1StPblOooQLHnC46SOS34ayufqCXb8m9N",
@@ -212,8 +214,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CREATOR REELS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1StPblOooQLHnC46SOS34ayufqCXb8m9N&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1StPblOooQLHnC46SOS34ayufqCXb8m9N/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1StPblOooQLHnC46SOS34ayufqCXb8m9N/preview",
+    "videoUrl": "/videos/event-production-promotional-ad-1-xb8m9n.mp4",
+    "previewVideoUrl": "/videos/event-production-promotional-ad-1-xb8m9n.mp4",
     "description": "Creator Reels cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Content Creator Edits",
@@ -222,7 +224,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 8,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-production-promotional-ad-1-xb8m9n.mp4"
   },
   {
     "id": "drive-1yL8lxUB7Su2mZfLVdBLlz9pBorYSpQkt",
@@ -239,8 +242,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CREATOR REELS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1yL8lxUB7Su2mZfLVdBLlz9pBorYSpQkt&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1yL8lxUB7Su2mZfLVdBLlz9pBorYSpQkt/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1yL8lxUB7Su2mZfLVdBLlz9pBorYSpQkt/preview",
+    "videoUrl": "/videos/event-production-promotional-ad-2-yspqkt.mp4",
+    "previewVideoUrl": "/videos/event-production-promotional-ad-2-yspqkt.mp4",
     "description": "Creator Reels cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Content Creator Edits",
@@ -249,7 +252,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 9,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-production-promotional-ad-2-yspqkt.mp4"
   },
   {
     "id": "drive-1mX8H6owaUSLuUeIr-Y-lVyk-DCXj2cJG",
@@ -266,8 +270,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CREATOR REELS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1mX8H6owaUSLuUeIr-Y-lVyk-DCXj2cJG&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1mX8H6owaUSLuUeIr-Y-lVyk-DCXj2cJG/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1mX8H6owaUSLuUeIr-Y-lVyk-DCXj2cJG/preview",
+    "videoUrl": "/videos/gym-lifestyle-edit-xj2cjg.mp4",
+    "previewVideoUrl": "/videos/gym-lifestyle-edit-xj2cjg.mp4",
     "description": "Creator Reels cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Content Creator Edits",
@@ -276,7 +280,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 10,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/gym-lifestyle-edit-xj2cjg.mp4"
   },
   {
     "id": "drive-1BzoFtia8o8FGzVnC3bBuba4WDlISfhAd",
@@ -293,8 +298,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CREATOR REELS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1BzoFtia8o8FGzVnC3bBuba4WDlISfhAd&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1BzoFtia8o8FGzVnC3bBuba4WDlISfhAd/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1BzoFtia8o8FGzVnC3bBuba4WDlISfhAd/preview",
+    "videoUrl": "/videos/lifestyle-edit-isfhad.mp4",
+    "previewVideoUrl": "/videos/lifestyle-edit-isfhad.mp4",
     "description": "Creator Reels cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Content Creator Edits",
@@ -303,7 +308,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 11,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/lifestyle-edit-isfhad.mp4"
   },
   {
     "id": "drive-1ExKynwVjGCW9-xNEIrtCKBa_vWG-fGZc",
@@ -320,8 +326,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CREATOR REELS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1ExKynwVjGCW9-xNEIrtCKBa_vWG-fGZc&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1ExKynwVjGCW9-xNEIrtCKBa_vWG-fGZc/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1ExKynwVjGCW9-xNEIrtCKBa_vWG-fGZc/preview",
+    "videoUrl": "/videos/photography-review-edit-g-fgzc.mp4",
+    "previewVideoUrl": "/videos/photography-review-edit-g-fgzc.mp4",
     "description": "Creator Reels cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Content Creator Edits",
@@ -330,7 +336,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 12,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/photography-review-edit-g-fgzc.mp4"
   },
   {
     "id": "drive-1KUIxfqksq6-oTuFoMIDDcxNZ14yXMcND",
@@ -347,8 +354,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "CREATOR REELS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1KUIxfqksq6-oTuFoMIDDcxNZ14yXMcND&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1KUIxfqksq6-oTuFoMIDDcxNZ14yXMcND/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1KUIxfqksq6-oTuFoMIDDcxNZ14yXMcND/preview",
+    "videoUrl": "/videos/photography-summer-camp-yxmcnd.mp4",
+    "previewVideoUrl": "/videos/photography-summer-camp-yxmcnd.mp4",
     "description": "Creator Reels cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Content Creator Edits",
@@ -357,7 +364,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 13,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/photography-summer-camp-yxmcnd.mp4"
   },
   {
     "id": "drive-1ObO_1va6csA8TQkuzVCt_9FqA-TXpqe6",
@@ -374,8 +382,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "DOCUMENTARY",
     "posterUrl": "https://drive.google.com/thumbnail?id=1ObO_1va6csA8TQkuzVCt_9FqA-TXpqe6&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1ObO_1va6csA8TQkuzVCt_9FqA-TXpqe6/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1ObO_1va6csA8TQkuzVCt_9FqA-TXpqe6/preview",
+    "videoUrl": "/videos/documentary-style.mp4",
+    "previewVideoUrl": "/videos/documentary-style.mp4",
     "description": "Documentary cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Documentary Style",
@@ -384,7 +392,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 14,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/documentary-style.mp4"
   },
   {
     "id": "drive-18T-0RBQOANAbgAJV7PDgfIY4CHI17j7V",
@@ -401,8 +410,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "DOCUMENTARY",
     "posterUrl": "https://drive.google.com/thumbnail?id=18T-0RBQOANAbgAJV7PDgfIY4CHI17j7V&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/18T-0RBQOANAbgAJV7PDgfIY4CHI17j7V/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/18T-0RBQOANAbgAJV7PDgfIY4CHI17j7V/preview",
+    "videoUrl": "/videos/kids-chief-event-i17j7v.mp4",
+    "previewVideoUrl": "/videos/kids-chief-event-i17j7v.mp4",
     "description": "Documentary cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Documentary Style",
@@ -411,7 +420,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 15,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/kids-chief-event-i17j7v.mp4"
   },
   {
     "id": "drive-1uC93KZ4e6fSN6NqUoQF-9DDz8oPmA46e",
@@ -428,8 +438,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "DOCUMENTARY",
     "posterUrl": "https://drive.google.com/thumbnail?id=1uC93KZ4e6fSN6NqUoQF-9DDz8oPmA46e&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1uC93KZ4e6fSN6NqUoQF-9DDz8oPmA46e/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1uC93KZ4e6fSN6NqUoQF-9DDz8oPmA46e/preview",
+    "videoUrl": "/videos/school-documentation-edit-pma46e.mp4",
+    "previewVideoUrl": "/videos/school-documentation-edit-pma46e.mp4",
     "description": "Documentary cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Documentary Style",
@@ -438,7 +448,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 16,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/school-documentation-edit-pma46e.mp4"
   },
   {
     "id": "drive-1avtYLSsTE4LvPBHjUQpDaHU3hMGIxN1o",
@@ -455,8 +466,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1avtYLSsTE4LvPBHjUQpDaHU3hMGIxN1o&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1avtYLSsTE4LvPBHjUQpDaHU3hMGIxN1o/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1avtYLSsTE4LvPBHjUQpDaHU3hMGIxN1o/preview",
+    "videoUrl": "/videos/event-decoration-1-gixn1o.mp4",
+    "previewVideoUrl": "/videos/event-decoration-1-gixn1o.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -465,7 +476,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 17,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-1-gixn1o.mp4"
   },
   {
     "id": "drive-1jysW_vIdbvXLNlHzafPIBCWirT2zG28N",
@@ -482,8 +494,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1jysW_vIdbvXLNlHzafPIBCWirT2zG28N&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1jysW_vIdbvXLNlHzafPIBCWirT2zG28N/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1jysW_vIdbvXLNlHzafPIBCWirT2zG28N/preview",
+    "videoUrl": "/videos/event-decoration-2-2zg28n.mp4",
+    "previewVideoUrl": "/videos/event-decoration-2-2zg28n.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -492,7 +504,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 18,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-2-2zg28n.mp4"
   },
   {
     "id": "drive-1KIRQrv2XYDUX7xOffK9bfK2lut1PjQC5",
@@ -509,8 +522,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1KIRQrv2XYDUX7xOffK9bfK2lut1PjQC5&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1KIRQrv2XYDUX7xOffK9bfK2lut1PjQC5/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1KIRQrv2XYDUX7xOffK9bfK2lut1PjQC5/preview",
+    "videoUrl": "/videos/event-decoration-3-1pjqc5.mp4",
+    "previewVideoUrl": "/videos/event-decoration-3-1pjqc5.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -519,7 +532,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 19,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-3-1pjqc5.mp4"
   },
   {
     "id": "drive-1aOX7_jl5PZhlEqRMm6SDaP2N1pWbJ_E2",
@@ -536,8 +550,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1aOX7_jl5PZhlEqRMm6SDaP2N1pWbJ_E2&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1aOX7_jl5PZhlEqRMm6SDaP2N1pWbJ_E2/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1aOX7_jl5PZhlEqRMm6SDaP2N1pWbJ_E2/preview",
+    "videoUrl": "/videos/event-decoration-4-wbj_e2.mp4",
+    "previewVideoUrl": "/videos/event-decoration-4-wbj_e2.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -546,7 +560,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 20,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-4-wbj_e2.mp4"
   },
   {
     "id": "drive-1huQziQu5Mg2Rmz_t_KeOeMbSvnYbr3BG",
@@ -563,8 +578,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1huQziQu5Mg2Rmz_t_KeOeMbSvnYbr3BG&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1huQziQu5Mg2Rmz_t_KeOeMbSvnYbr3BG/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1huQziQu5Mg2Rmz_t_KeOeMbSvnYbr3BG/preview",
+    "videoUrl": "/videos/event-decoration-5-ybr3bg.mp4",
+    "previewVideoUrl": "/videos/event-decoration-5-ybr3bg.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -573,7 +588,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 21,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-5-ybr3bg.mp4"
   },
   {
     "id": "drive-1_i4x4vPnuUEPaeIEG4gN4CLKFHtMtyHP",
@@ -590,8 +606,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1_i4x4vPnuUEPaeIEG4gN4CLKFHtMtyHP&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1_i4x4vPnuUEPaeIEG4gN4CLKFHtMtyHP/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1_i4x4vPnuUEPaeIEG4gN4CLKFHtMtyHP/preview",
+    "videoUrl": "/videos/event-decoration-6-tmtyhp.mp4",
+    "previewVideoUrl": "/videos/event-decoration-6-tmtyhp.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -600,7 +616,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 22,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-6-tmtyhp.mp4"
   },
   {
     "id": "drive-1iPcb4EdccfjO9_YUzcsLNE1sUHexsGf0",
@@ -617,8 +634,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1iPcb4EdccfjO9_YUzcsLNE1sUHexsGf0&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1iPcb4EdccfjO9_YUzcsLNE1sUHexsGf0/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1iPcb4EdccfjO9_YUzcsLNE1sUHexsGf0/preview",
+    "videoUrl": "/videos/event-decoration-7-exsgf0.mp4",
+    "previewVideoUrl": "/videos/event-decoration-7-exsgf0.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -627,7 +644,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 23,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-7-exsgf0.mp4"
   },
   {
     "id": "drive-1wlq4Ij9cphW3HY_K96n9k_vFkVNow9lP",
@@ -644,8 +662,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1wlq4Ij9cphW3HY_K96n9k_vFkVNow9lP&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1wlq4Ij9cphW3HY_K96n9k_vFkVNow9lP/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1wlq4Ij9cphW3HY_K96n9k_vFkVNow9lP/preview",
+    "videoUrl": "/videos/event-decoration-8-now9lp.mp4",
+    "previewVideoUrl": "/videos/event-decoration-8-now9lp.mp4",
     "description": "Event Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Decorations Edits",
@@ -654,7 +672,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 24,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/event-decoration-8-now9lp.mp4"
   },
   {
     "id": "drive-1X-CRG6892IS9GxqC_cD0JM2ORcO9TYOP",
@@ -671,8 +690,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1X-CRG6892IS9GxqC_cD0JM2ORcO9TYOP&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1X-CRG6892IS9GxqC_cD0JM2ORcO9TYOP/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1X-CRG6892IS9GxqC_cD0JM2ORcO9TYOP/preview",
+    "videoUrl": "/videos/birthday-surprise-edit-o9tyop.mp4",
+    "previewVideoUrl": "/videos/birthday-surprise-edit-o9tyop.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -681,7 +700,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 25,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/birthday-surprise-edit-o9tyop.mp4"
   },
   {
     "id": "drive-1rqEZYEwgUVFGCeG7KAwWXZEplRrMTrNW",
@@ -698,8 +718,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1rqEZYEwgUVFGCeG7KAwWXZEplRrMTrNW&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1rqEZYEwgUVFGCeG7KAwWXZEplRrMTrNW/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1rqEZYEwgUVFGCeG7KAwWXZEplRrMTrNW/preview",
+    "videoUrl": "/videos/bouncer-edit-rmtrnw.mp4",
+    "previewVideoUrl": "/videos/bouncer-edit-rmtrnw.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -708,7 +728,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 26,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/bouncer-edit-rmtrnw.mp4"
   },
   {
     "id": "drive-1Zg3PPXInxUdRALH5w52lzcIvI6Xxneea",
@@ -725,8 +746,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1Zg3PPXInxUdRALH5w52lzcIvI6Xxneea&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1Zg3PPXInxUdRALH5w52lzcIvI6Xxneea/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1Zg3PPXInxUdRALH5w52lzcIvI6Xxneea/preview",
+    "videoUrl": "/videos/college-event-edit-1-xxneea.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-1-xxneea.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -735,7 +756,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 27,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-1-xxneea.mp4"
   },
   {
     "id": "drive-1--VDaDkQvqM6oAii3MFp0ej5sbS1CAal",
@@ -752,8 +774,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1--VDaDkQvqM6oAii3MFp0ej5sbS1CAal&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1--VDaDkQvqM6oAii3MFp0ej5sbS1CAal/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1--VDaDkQvqM6oAii3MFp0ej5sbS1CAal/preview",
+    "videoUrl": "/videos/college-event-edit-10-s1caal.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-10-s1caal.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -762,7 +784,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 28,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-10-s1caal.mp4"
   },
   {
     "id": "drive-1x_xoTDjT_IBDC_zawFZ_IdFIpFVanAfv",
@@ -779,8 +802,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1x_xoTDjT_IBDC_zawFZ_IdFIpFVanAfv&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1x_xoTDjT_IBDC_zawFZ_IdFIpFVanAfv/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1x_xoTDjT_IBDC_zawFZ_IdFIpFVanAfv/preview",
+    "videoUrl": "/videos/college-event-edit-11-vanafv.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-11-vanafv.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -789,7 +812,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 29,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-11-vanafv.mp4"
   },
   {
     "id": "drive-12Mjs_wJuUTxVx2iumVuI6ZDAWfnryJ9Z",
@@ -806,8 +830,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=12Mjs_wJuUTxVx2iumVuI6ZDAWfnryJ9Z&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/12Mjs_wJuUTxVx2iumVuI6ZDAWfnryJ9Z/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/12Mjs_wJuUTxVx2iumVuI6ZDAWfnryJ9Z/preview",
+    "videoUrl": "/videos/college-event-edit-12-nryj9z.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-12-nryj9z.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -816,7 +840,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 30,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-12-nryj9z.mp4"
   },
   {
     "id": "drive-1ry6RCtpQ0-MM4tM_s4-QmmtDCN-H7Haz",
@@ -833,8 +858,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1ry6RCtpQ0-MM4tM_s4-QmmtDCN-H7Haz&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1ry6RCtpQ0-MM4tM_s4-QmmtDCN-H7Haz/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1ry6RCtpQ0-MM4tM_s4-QmmtDCN-H7Haz/preview",
+    "videoUrl": "/videos/college-event-edit-2--h7haz.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-2--h7haz.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -843,7 +868,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 31,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-2--h7haz.mp4"
   },
   {
     "id": "drive-1MCv9-5x6qiVeubi1htwJZ9gugD4FYwJl",
@@ -860,8 +886,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1MCv9-5x6qiVeubi1htwJZ9gugD4FYwJl&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1MCv9-5x6qiVeubi1htwJZ9gugD4FYwJl/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1MCv9-5x6qiVeubi1htwJZ9gugD4FYwJl/preview",
+    "videoUrl": "/videos/college-event-edit-3-4fywjl.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-3-4fywjl.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -870,7 +896,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 32,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-3-4fywjl.mp4"
   },
   {
     "id": "drive-17tbQAbZc5w2m7auAl2cpYRKDgXlCsG2t",
@@ -887,8 +914,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=17tbQAbZc5w2m7auAl2cpYRKDgXlCsG2t&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/17tbQAbZc5w2m7auAl2cpYRKDgXlCsG2t/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/17tbQAbZc5w2m7auAl2cpYRKDgXlCsG2t/preview",
+    "videoUrl": "/videos/college-event-edit-4-lcsg2t.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-4-lcsg2t.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -897,7 +924,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 33,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-4-lcsg2t.mp4"
   },
   {
     "id": "drive-11v3I0xZ76RMPQRRvJW4axEKU3ISyCijN",
@@ -914,8 +942,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=11v3I0xZ76RMPQRRvJW4axEKU3ISyCijN&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/11v3I0xZ76RMPQRRvJW4axEKU3ISyCijN/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/11v3I0xZ76RMPQRRvJW4axEKU3ISyCijN/preview",
+    "videoUrl": "/videos/college-event-edit-5-sycijn.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-5-sycijn.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -924,7 +952,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 34,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-5-sycijn.mp4"
   },
   {
     "id": "drive-1bGza3caadBIm1EXfMAamh8QsDekvTlTj",
@@ -941,8 +970,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1bGza3caadBIm1EXfMAamh8QsDekvTlTj&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1bGza3caadBIm1EXfMAamh8QsDekvTlTj/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1bGza3caadBIm1EXfMAamh8QsDekvTlTj/preview",
+    "videoUrl": "/videos/college-event-edit-6-kvtltj.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-6-kvtltj.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -951,7 +980,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 35,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-6-kvtltj.mp4"
   },
   {
     "id": "drive-1Zov7f2z5kdoC7und6sC7kZisz5JhsBhK",
@@ -968,8 +998,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1Zov7f2z5kdoC7und6sC7kZisz5JhsBhK&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1Zov7f2z5kdoC7und6sC7kZisz5JhsBhK/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1Zov7f2z5kdoC7und6sC7kZisz5JhsBhK/preview",
+    "videoUrl": "/videos/college-event-edit-7-jhsbhk.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-7-jhsbhk.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -978,7 +1008,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 36,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-7-jhsbhk.mp4"
   },
   {
     "id": "drive-1KLV5IM7fL0FCF_QfVzOC_RDF8sub5n5T",
@@ -995,8 +1026,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1KLV5IM7fL0FCF_QfVzOC_RDF8sub5n5T&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1KLV5IM7fL0FCF_QfVzOC_RDF8sub5n5T/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1KLV5IM7fL0FCF_QfVzOC_RDF8sub5n5T/preview",
+    "videoUrl": "/videos/college-event-edit-8-ub5n5t.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-8-ub5n5t.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -1005,7 +1036,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 37,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-8-ub5n5t.mp4"
   },
   {
     "id": "drive-15QGuMSf6xBSxg_vVREX_8QvvV4MYsHCN",
@@ -1022,8 +1054,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=15QGuMSf6xBSxg_vVREX_8QvvV4MYsHCN&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/15QGuMSf6xBSxg_vVREX_8QvvV4MYsHCN/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/15QGuMSf6xBSxg_vVREX_8QvvV4MYsHCN/preview",
+    "videoUrl": "/videos/college-event-edit-9-myshcn.mp4",
+    "previewVideoUrl": "/videos/college-event-edit-9-myshcn.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -1032,7 +1064,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 38,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/college-event-edit-9-myshcn.mp4"
   },
   {
     "id": "drive-10c84Cb27ToBuAO1eM6842Rc5xnrxTMUd",
@@ -1049,8 +1082,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=10c84Cb27ToBuAO1eM6842Rc5xnrxTMUd&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/10c84Cb27ToBuAO1eM6842Rc5xnrxTMUd/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/10c84Cb27ToBuAO1eM6842Rc5xnrxTMUd/preview",
+    "videoUrl": "/videos/hpdj-events-1-rxtmud.mp4",
+    "previewVideoUrl": "/videos/hpdj-events-1-rxtmud.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -1059,7 +1092,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 39,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/hpdj-events-1-rxtmud.mp4"
   },
   {
     "id": "drive-1ms-XdhztP7kjReyEUJiwp2CU-Eypgixh",
@@ -1076,8 +1110,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "EVENT EDITS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1ms-XdhztP7kjReyEUJiwp2CU-Eypgixh&sz=w900",
     "fallbackPosterUrl": "/frames/event-stage.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1ms-XdhztP7kjReyEUJiwp2CU-Eypgixh/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1ms-XdhztP7kjReyEUJiwp2CU-Eypgixh/preview",
+    "videoUrl": "/videos/wedding-decoration-02-ypgixh.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-02-ypgixh.mp4",
     "description": "Event Edits cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Event Edits",
@@ -1086,7 +1120,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 40,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-02-ypgixh.mp4"
   },
   {
     "id": "drive-1sPVgj1m6xVxnoECoz5PZlzJxzFzXM9aM",
@@ -1103,8 +1138,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "MOTION & AI",
     "posterUrl": "https://drive.google.com/thumbnail?id=1sPVgj1m6xVxnoECoz5PZlzJxzFzXM9aM&sz=w900",
     "fallbackPosterUrl": "/frames/motion-ai.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1sPVgj1m6xVxnoECoz5PZlzJxzFzXM9aM/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1sPVgj1m6xVxnoECoz5PZlzJxzFzXM9aM/preview",
+    "videoUrl": "/videos/ai-storyboard-edit-zxm9am.mp4",
+    "previewVideoUrl": "/videos/ai-storyboard-edit-zxm9am.mp4",
     "description": "Motion & AI cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Motion Graphics and AI Edits",
@@ -1113,7 +1148,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 41,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/ai-storyboard-edit-zxm9am.mp4"
   },
   {
     "id": "drive-1w_yueSQQCvxhYevi4dssljdyNhKe3zwW",
@@ -1130,8 +1166,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "MOTION & AI",
     "posterUrl": "https://drive.google.com/thumbnail?id=1w_yueSQQCvxhYevi4dssljdyNhKe3zwW&sz=w900",
     "fallbackPosterUrl": "/frames/motion-ai.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1w_yueSQQCvxhYevi4dssljdyNhKe3zwW/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1w_yueSQQCvxhYevi4dssljdyNhKe3zwW/preview",
+    "videoUrl": "/videos/hackathon-promotion-edit-1-ke3zww.mp4",
+    "previewVideoUrl": "/videos/hackathon-promotion-edit-1-ke3zww.mp4",
     "description": "Motion & AI cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Motion Graphics and AI Edits",
@@ -1140,7 +1176,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 42,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/hackathon-promotion-edit-1-ke3zww.mp4"
   },
   {
     "id": "drive-10WQUXG6FdW8u23h-R1PboQ5nnAqJXFYl",
@@ -1157,8 +1194,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "MOTION & AI",
     "posterUrl": "https://drive.google.com/thumbnail?id=10WQUXG6FdW8u23h-R1PboQ5nnAqJXFYl&sz=w900",
     "fallbackPosterUrl": "/frames/motion-ai.jpg",
-    "videoUrl": "https://drive.google.com/file/d/10WQUXG6FdW8u23h-R1PboQ5nnAqJXFYl/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/10WQUXG6FdW8u23h-R1PboQ5nnAqJXFYl/preview",
+    "videoUrl": "/videos/hackathon-promotion-edit-2-qjxfyl.mp4",
+    "previewVideoUrl": "/videos/hackathon-promotion-edit-2-qjxfyl.mp4",
     "description": "Motion & AI cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Motion Graphics and AI Edits",
@@ -1167,7 +1204,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 43,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/hackathon-promotion-edit-2-qjxfyl.mp4"
   },
   {
     "id": "drive-1mG7KpJv1d0Ts2zZD68JRzMQ1n2eXK8e9",
@@ -1184,8 +1222,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "PRE-WEDDING",
     "posterUrl": "https://drive.google.com/thumbnail?id=1mG7KpJv1d0Ts2zZD68JRzMQ1n2eXK8e9&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1mG7KpJv1d0Ts2zZD68JRzMQ1n2eXK8e9/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1mG7KpJv1d0Ts2zZD68JRzMQ1n2eXK8e9/preview",
+    "videoUrl": "/videos/pre-wedding.mp4",
+    "previewVideoUrl": "/videos/pre-wedding.mp4",
     "description": "Pre-Wedding cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Pre Wedding Edits",
@@ -1194,7 +1232,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 44,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/pre-wedding.mp4"
   },
   {
     "id": "drive-1X5xvXb8SX_MF__Z9DoBUZceWhcn1yFc0",
@@ -1211,8 +1250,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "PRE-WEDDING",
     "posterUrl": "https://drive.google.com/thumbnail?id=1X5xvXb8SX_MF__Z9DoBUZceWhcn1yFc0&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1X5xvXb8SX_MF__Z9DoBUZceWhcn1yFc0/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1X5xvXb8SX_MF__Z9DoBUZceWhcn1yFc0/preview",
+    "videoUrl": "/videos/pre-wedding-edit-2-n1yfc0.mp4",
+    "previewVideoUrl": "/videos/pre-wedding-edit-2-n1yfc0.mp4",
     "description": "Pre-Wedding cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Pre Wedding Edits",
@@ -1221,7 +1260,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 45,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/pre-wedding-edit-2-n1yfc0.mp4"
   },
   {
     "id": "drive-1RE5y7wpjB9nnf6lsD5PPUGFDmBy8kQOC",
@@ -1238,8 +1278,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "PRE-WEDDING",
     "posterUrl": "https://drive.google.com/thumbnail?id=1RE5y7wpjB9nnf6lsD5PPUGFDmBy8kQOC&sz=w900",
     "fallbackPosterUrl": "/frames/pre-wedding-reel.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1RE5y7wpjB9nnf6lsD5PPUGFDmBy8kQOC/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1RE5y7wpjB9nnf6lsD5PPUGFDmBy8kQOC/preview",
+    "videoUrl": "/videos/pre-wedding-edit-3-y8kqoc.mp4",
+    "previewVideoUrl": "/videos/pre-wedding-edit-3-y8kqoc.mp4",
     "description": "Pre-Wedding cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Pre Wedding Edits",
@@ -1248,7 +1288,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 46,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/pre-wedding-edit-3-y8kqoc.mp4"
   },
   {
     "id": "drive-1OFmXJ2rBO5QaG-gBFnWkhoRr9IwtFkvc",
@@ -1265,8 +1306,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=1OFmXJ2rBO5QaG-gBFnWkhoRr9IwtFkvc&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1OFmXJ2rBO5QaG-gBFnWkhoRr9IwtFkvc/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1OFmXJ2rBO5QaG-gBFnWkhoRr9IwtFkvc/preview",
+    "videoUrl": "/videos/real-estate-edit-1-wtfkvc.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-1-wtfkvc.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1275,7 +1316,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 47,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-1-wtfkvc.mp4"
   },
   {
     "id": "drive-1DPOoyVihYfPU-8OtDANqHk2otcZ3bBqH",
@@ -1292,8 +1334,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=1DPOoyVihYfPU-8OtDANqHk2otcZ3bBqH&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1DPOoyVihYfPU-8OtDANqHk2otcZ3bBqH/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1DPOoyVihYfPU-8OtDANqHk2otcZ3bBqH/preview",
+    "videoUrl": "/videos/real-estate-edit-2-z3bbqh.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-2-z3bbqh.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1302,7 +1344,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 48,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-2-z3bbqh.mp4"
   },
   {
     "id": "drive-1WlsU7cbsXNYqnbe6HeD6bMgxSWgpAyZk",
@@ -1319,8 +1362,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=1WlsU7cbsXNYqnbe6HeD6bMgxSWgpAyZk&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1WlsU7cbsXNYqnbe6HeD6bMgxSWgpAyZk/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1WlsU7cbsXNYqnbe6HeD6bMgxSWgpAyZk/preview",
+    "videoUrl": "/videos/real-estate-edit-3-gpayzk.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-3-gpayzk.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1329,7 +1372,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 49,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-3-gpayzk.mp4"
   },
   {
     "id": "drive-1DECjJGrt3aL83Saa8IPC9-2DDEErXasc",
@@ -1346,8 +1390,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=1DECjJGrt3aL83Saa8IPC9-2DDEErXasc&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1DECjJGrt3aL83Saa8IPC9-2DDEErXasc/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1DECjJGrt3aL83Saa8IPC9-2DDEErXasc/preview",
+    "videoUrl": "/videos/real-estate-edit-4-erxasc.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-4-erxasc.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1356,7 +1400,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 50,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-4-erxasc.mp4"
   },
   {
     "id": "drive-1qicc35N4SwLKyCCBArfH9FdV6IWu6NLn",
@@ -1373,8 +1418,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=1qicc35N4SwLKyCCBArfH9FdV6IWu6NLn&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1qicc35N4SwLKyCCBArfH9FdV6IWu6NLn/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1qicc35N4SwLKyCCBArfH9FdV6IWu6NLn/preview",
+    "videoUrl": "/videos/real-estate-edit-5-wu6nln.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-5-wu6nln.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1383,7 +1428,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 51,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-5-wu6nln.mp4"
   },
   {
     "id": "drive-19i49oJB9UqeSqqbAeVW3F-dDqfZ8viCE",
@@ -1400,8 +1446,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=19i49oJB9UqeSqqbAeVW3F-dDqfZ8viCE&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/19i49oJB9UqeSqqbAeVW3F-dDqfZ8viCE/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/19i49oJB9UqeSqqbAeVW3F-dDqfZ8viCE/preview",
+    "videoUrl": "/videos/real-estate-edit-6-z8vice.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-6-z8vice.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1410,7 +1456,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 52,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-6-z8vice.mp4"
   },
   {
     "id": "drive-1_24h_O0NxkXwW6oYG65BXcVQ5ChMNRh9",
@@ -1427,8 +1474,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "REAL ESTATE",
     "posterUrl": "https://drive.google.com/thumbnail?id=1_24h_O0NxkXwW6oYG65BXcVQ5ChMNRh9&sz=w900",
     "fallbackPosterUrl": "/frames/real-estate.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1_24h_O0NxkXwW6oYG65BXcVQ5ChMNRh9/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1_24h_O0NxkXwW6oYG65BXcVQ5ChMNRh9/preview",
+    "videoUrl": "/videos/real-estate-edit-7-hmnrh9.mp4",
+    "previewVideoUrl": "/videos/real-estate-edit-7-hmnrh9.mp4",
     "description": "Real Estate cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Real estate Edits",
@@ -1437,7 +1484,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 53,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/real-estate-edit-7-hmnrh9.mp4"
   },
   {
     "id": "drive-1zLEQjfKB3aUKiId0V6MJhS5NKb4_oyLt",
@@ -1454,8 +1502,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1zLEQjfKB3aUKiId0V6MJhS5NKb4_oyLt&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1zLEQjfKB3aUKiId0V6MJhS5NKb4_oyLt/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1zLEQjfKB3aUKiId0V6MJhS5NKb4_oyLt/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-1-4_oylt.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-1-4_oylt.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1464,7 +1512,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 54,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-1-4_oylt.mp4"
   },
   {
     "id": "drive-1e7XGkwb_Zr9Wvgat0FcY-DgosTDvXQ2r",
@@ -1481,8 +1530,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1e7XGkwb_Zr9Wvgat0FcY-DgosTDvXQ2r&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1e7XGkwb_Zr9Wvgat0FcY-DgosTDvXQ2r/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1e7XGkwb_Zr9Wvgat0FcY-DgosTDvXQ2r/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-2-dvxq2r.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-2-dvxq2r.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1491,7 +1540,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 55,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-2-dvxq2r.mp4"
   },
   {
     "id": "drive-1vgjCoE74OgLuJ-D3h2qDI2fYlmBqWJg3",
@@ -1508,8 +1558,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1vgjCoE74OgLuJ-D3h2qDI2fYlmBqWJg3&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1vgjCoE74OgLuJ-D3h2qDI2fYlmBqWJg3/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1vgjCoE74OgLuJ-D3h2qDI2fYlmBqWJg3/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-3-bqwjg3.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-3-bqwjg3.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1518,7 +1568,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 56,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-3-bqwjg3.mp4"
   },
   {
     "id": "drive-1NIMUzfvrp73Vvy2fIaD01J1nPDo7jRZ6",
@@ -1535,8 +1586,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1NIMUzfvrp73Vvy2fIaD01J1nPDo7jRZ6&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1NIMUzfvrp73Vvy2fIaD01J1nPDo7jRZ6/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1NIMUzfvrp73Vvy2fIaD01J1nPDo7jRZ6/preview",
+    "videoUrl": "/videos/fast-paced-event.mp4",
+    "previewVideoUrl": "/videos/fast-paced-event.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1545,7 +1596,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 57,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/fast-paced-event.mp4"
   },
   {
     "id": "drive-1UwkJgDU-wlOVszFWrwf30k2i64h6Hbhi",
@@ -1562,8 +1614,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1UwkJgDU-wlOVszFWrwf30k2i64h6Hbhi&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1UwkJgDU-wlOVszFWrwf30k2i64h6Hbhi/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1UwkJgDU-wlOVszFWrwf30k2i64h6Hbhi/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-5-h6hbhi.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-5-h6hbhi.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1572,7 +1624,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 58,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-5-h6hbhi.mp4"
   },
   {
     "id": "drive-1Gecvzc8URE-tl3Qai8pMIjZG6zeBxtqk",
@@ -1589,8 +1642,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1Gecvzc8URE-tl3Qai8pMIjZG6zeBxtqk&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1Gecvzc8URE-tl3Qai8pMIjZG6zeBxtqk/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1Gecvzc8URE-tl3Qai8pMIjZG6zeBxtqk/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-6-ebxtqk.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-6-ebxtqk.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1599,7 +1652,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 59,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-6-ebxtqk.mp4"
   },
   {
     "id": "drive-1g5Qq6PxF4lpUr5JKIXUoNNc-nvQUzet2",
@@ -1616,8 +1670,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1g5Qq6PxF4lpUr5JKIXUoNNc-nvQUzet2&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1g5Qq6PxF4lpUr5JKIXUoNNc-nvQUzet2/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1g5Qq6PxF4lpUr5JKIXUoNNc-nvQUzet2/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-7-quzet2.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-7-quzet2.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1626,7 +1680,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 60,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-7-quzet2.mp4"
   },
   {
     "id": "drive-1NGok0jo0Wm2_5HEef24gwyCE8n49IRJz",
@@ -1643,8 +1698,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING DÉCOR",
     "posterUrl": "https://drive.google.com/thumbnail?id=1NGok0jo0Wm2_5HEef24gwyCE8n49IRJz&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1NGok0jo0Wm2_5HEef24gwyCE8n49IRJz/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1NGok0jo0Wm2_5HEef24gwyCE8n49IRJz/preview",
+    "videoUrl": "/videos/wedding-decoration-edit-8-49irjz.mp4",
+    "previewVideoUrl": "/videos/wedding-decoration-edit-8-49irjz.mp4",
     "description": "Wedding Décor cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Decoration Edit",
@@ -1653,7 +1708,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 61,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-decoration-edit-8-49irjz.mp4"
   },
   {
     "id": "drive-1qC8G-dMUOTccvzum24LMHsJXGCXwAIoS",
@@ -1670,8 +1726,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING FILMS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1qC8G-dMUOTccvzum24LMHsJXGCXwAIoS&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1qC8G-dMUOTccvzum24LMHsJXGCXwAIoS/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1qC8G-dMUOTccvzum24LMHsJXGCXwAIoS/preview",
+    "videoUrl": "/videos/wedding-edit-1-xwaios.mp4",
+    "previewVideoUrl": "/videos/wedding-edit-1-xwaios.mp4",
     "description": "Wedding Films cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Edits",
@@ -1680,7 +1736,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 62,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/wedding-edit-1-xwaios.mp4"
   },
   {
     "id": "drive-1tuCQNjGBtTjjucT3qiq1uASSav5tqbGa",
@@ -1697,8 +1754,8 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "durationLabel": "WEDDING FILMS",
     "posterUrl": "https://drive.google.com/thumbnail?id=1tuCQNjGBtTjjucT3qiq1uASSav5tqbGa&sz=w900",
     "fallbackPosterUrl": "/frames/wedding-cinema.jpg",
-    "videoUrl": "https://drive.google.com/file/d/1tuCQNjGBtTjjucT3qiq1uASSav5tqbGa/preview",
-    "previewVideoUrl": "https://drive.google.com/file/d/1tuCQNjGBtTjjucT3qiq1uASSav5tqbGa/preview",
+    "videoUrl": "/videos/slow-paced-event.mp4",
+    "previewVideoUrl": "/videos/slow-paced-event.mp4",
     "description": "Wedding Films cut edited by RK Media Works. Play the full video directly inside the interactive studio player.",
     "tags": [
       "Wedding Edits",
@@ -1707,6 +1764,7 @@ export const REAL_DRIVE_PROJECTS: (ProjectRecord & { fallbackPosterUrl?: string 
     "sortOrder": 63,
     "sourceLabel": "drive_synced",
     "createdAt": "2026-12-19T00:00:00.000Z",
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "streamUrl": "/videos/slow-paced-event.mp4"
   }
 ];

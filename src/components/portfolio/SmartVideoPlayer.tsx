@@ -75,7 +75,7 @@ export function SmartVideoPlayer({
     : "#";
 
   return (
-    <div className="flex w-full flex-col bg-black">
+    <div className="flex h-full min-h-0 w-full flex-col bg-black">
       <div
         className={
           inModal

@@ -189,16 +189,16 @@ export function VideoLightboxDialog({
             <SmartVideoPlayer project={project} inModal autoPlayOnMount />
           </div>
 
-          {/* Slim Pinned Bottom Action Bar */}
-          <div className="flex shrink-0 flex-col gap-2.5 border-t border-rk-border/70 bg-rk-black px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:bg-rk-charcoal sm:py-4">
+          {/* Clean 2-Row Footer — ZERO clipping on narrow 460px portrait modals */}
+          <div className="flex shrink-0 flex-col gap-3 border-t border-rk-border/70 bg-rk-black px-4 py-3.5 sm:bg-rk-charcoal sm:px-5 sm:py-4">
             <div className="min-w-0">
               <h1
                 id="lightbox-project-title"
-                className="truncate font-display text-xl font-bold text-rk-white sm:text-2xl"
+                className="line-clamp-2 font-display text-xl leading-tight font-bold text-rk-white sm:text-2xl"
               >
                 {project.title}
               </h1>
-              <p className="font-mono text-[10px] tracking-[0.1em] text-rk-grey uppercase">
+              <p className="mt-0.5 font-mono text-[10px] tracking-[0.1em] text-rk-grey uppercase">
                 {project.formatLabel} • {project.aspectRatio}
               </p>
             </div>
@@ -208,10 +208,10 @@ export function VideoLightboxDialog({
                 href={buildWhatsAppLink(waMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[#25D366] px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#071c0e] uppercase sm:flex-none"
+                className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-sm bg-[#25D366] px-3 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#071c0e] uppercase"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Order Similar
+                <span className="truncate">Order Similar</span>
               </a>
               {project.driveFileId ? (
                 <a
@@ -226,7 +226,7 @@ export function VideoLightboxDialog({
               ) : null}
               <Link
                 href={`/${region}/work/${project.slug}`}
-                className="inline-flex shrink-0 items-center justify-center gap-1 rounded-sm bg-rk-yellow px-3 py-2.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-rk-black uppercase"
+                className="inline-flex shrink-0 items-center justify-center gap-1 rounded-sm bg-rk-yellow px-3.5 py-2.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-rk-black uppercase"
               >
                 Page
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

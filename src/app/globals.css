@@ -62,6 +62,18 @@ body {
   outline-offset: 3px;
 }
 
+/* Keep Chrome dark-mode autofill consistent with cinematic black inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #111111 inset !important;
+  -webkit-text-fill-color: #f5f4ef !important;
+  caret-color: #ffd000;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Selection styling */
 ::selection {
   background: #ffd000;
